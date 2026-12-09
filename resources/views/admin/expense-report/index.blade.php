@@ -80,7 +80,7 @@
                         <div class="tab-content px-4 pb-4">
                             <!-- Open Reports Tab -->
                             <div class="tab-pane fade show active" id="open" role="tabpanel">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                     <span class="text-muted" style="font-size: 14px;">Review open reports ready for modification or submission.</span>
                                     <div class="section-search-wrap">
                                         <input type="search" class="form-control section-search"
@@ -112,7 +112,7 @@
 
                             <!-- Submitted Reports Tab -->
                             <div class="tab-pane fade" id="submitted" role="tabpanel">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                     <span class="text-muted" style="font-size: 14px;">Review submitted reports waiting for approval.</span>
                                     <div class="section-search-wrap">
                                         <input type="search" class="form-control section-search"
@@ -145,7 +145,7 @@
 
                             <!-- Filled Reports Tab -->
                             <div class="tab-pane fade" id="filled" role="tabpanel">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                     <span class="text-muted" style="font-size: 14px;">Completed and reimbursed reports history.</span>
                                     <div class="section-search-wrap">
                                         <input type="search" class="form-control section-search"

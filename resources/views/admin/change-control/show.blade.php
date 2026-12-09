@@ -82,7 +82,8 @@
                                         <div class="section-header mb-3">
                                             <h5 class="section-title">Change Request Information</h5>
                                         </div>
-                                        <table class="table table-hover equipment-report-table">
+                                        <div class="table-responsive">
+<table class="table table-hover equipment-report-table">
                                             <tbody>
                                                 <tr>
                                                     <th class="w-25">Title</th>
@@ -106,6 +107,7 @@
                                                 </tr>
                                             </tbody>
                                         </table>
+</div>
                                     </div>
                                 </div>
                             </div>
@@ -116,7 +118,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="corp-section-card">
-                                        <div class="section-header d-flex justify-content-between align-items-center mb-3">
+                                        <div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                             <h5 class="section-title">Associated Tasks Checklist</h5>
                                             @can('change_control.edit')
                                             <button class="btn btn-export btn-sm" data-bs-toggle="modal" data-bs-target="#addTaskModal">
@@ -125,7 +127,8 @@
                                             @endcan
                                         </div>
 
-                                        <table class="table table-hover equipment-report-table">
+                                        <div class="table-responsive">
+<table class="table table-hover equipment-report-table">
                                             <thead>
                                                 <tr>
                                                     <th style="width: 50px;"></th>
@@ -165,6 +168,7 @@
                                                 @endforelse
                                             </tbody>
                                         </table>
+</div>
                                     </div>
                                 </div>
                             </div>

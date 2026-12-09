@@ -53,7 +53,8 @@
 
                             {{-- Table Card --}}
                             <div class="px-4 pb-4">
-                                <table id="consumableTable" class="table table-hover w-100 equipment-report-table equipment-report-table-left">
+                                <div class="table-responsive">
+<table id="consumableTable" class="table table-hover w-100 equipment-report-table equipment-report-table-left">
                                     <thead>
                                         <tr>
                                             <th>Customer</th>
@@ -146,12 +147,14 @@
                                         @endforeach
                                     </tbody>
                                 </table>
+</div>
                             </div>
 
                             {{-- Overall Compliance Summary --}}
                             <div class="compliance-wrapper m-4">
                                 <h6>Overall Compliance</h6>
-                                <table class="table table-bordered compliance-table mb-0">
+                                <div class="table-responsive">
+<table class="table table-bordered compliance-table mb-0">
                                     <thead class="table-light">
                                         <tr>
                                             <th>Good</th>
@@ -169,6 +172,7 @@
                                         </tr>
                                     </tbody>
                                 </table>
+</div>
                             </div>
 
                         </div>

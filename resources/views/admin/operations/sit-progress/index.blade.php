@@ -167,7 +167,7 @@
                                                                     <div>
                                                                         <ul class="list-group mt-3">
                                                                             @foreach($sortedModules as $pm)
-                                                                                <li class="list-group-item d-flex justify-content-between align-items-center p-3 module-list-item">
+                                                                                <li class="list-group-item d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 module-list-item">
                                                                                     <div>
                                                                                         <div class="d-flex align-items-center">
                                                                                             <span class="badge bg-secondary me-2">{{ $pm->module?->order_index ?? '-' }}</span>

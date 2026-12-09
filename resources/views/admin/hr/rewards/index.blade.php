@@ -65,7 +65,7 @@
                                             <div class="col-12 mb-4 px-2">
                                                 <div class="reward-card h-100 d-flex flex-column">
                                                     
-                                                    <div class="d-flex align-items-start justify-content-between mb-3">
+                                                    <div class="d-flex align-items-start justify-content-between flex-wrap gap-2 mb-3">
                                                         <div class="d-flex align-items-center gap-3">
                                                             <div class="reward-badge-circle">
                                                                 🏆

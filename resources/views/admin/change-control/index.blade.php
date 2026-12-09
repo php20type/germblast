@@ -41,9 +41,9 @@
                         <div class="px-4 pb-4 text-start">
                             @forelse ($sortedRequests as $request)
                                 <div class="corp-section-card mt-3">
-                                    <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 border-bottom pb-3 mb-3">
                                         <div class="d-flex flex-column align-items-start">
-                                            <div class="d-flex align-items-center gap-2 mb-1">
+                                            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
                                                 <span class="status-pill status-pill-{{ strtolower($request->status) }}">{{ \App\Helpers\Helper::statusLabel($request->status) }}</span>
                                                 <h4 class="mb-0" style="font-size: 18px; color: #111827;">
                                                     {{ $request->title }}

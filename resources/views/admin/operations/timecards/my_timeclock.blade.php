@@ -37,7 +37,7 @@
                                             Week of: {{ $start->format('M d, Y') }}
                                         </h4>
                                     </div>
-                                    <div class="d-flex align-items-center gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
+                                    <div class="d-flex align-items-center flex-wrap gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
                                         <a href="{{ route('admin.my-timeclock', ['date' => $start->copy()->subWeek()->toDateString()]) }}" class="calendar-nav-btn" title="Previous Week">
                                             <i class="fas fa-chevron-left me-1" style="font-size: 10px;"></i> Prev Week
                                         </a>

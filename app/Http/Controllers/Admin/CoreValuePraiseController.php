@@ -49,6 +49,14 @@ class CoreValuePraiseController extends Controller implements HasMiddleware
             'core_value'   => 'required|string|in:Excellence,Extraordinary,Growth,Integrity,Ownership',
         ]);
 
+        if ($request->recipient_id == auth()->id()) {
+            $msg = 'You cannot send praise to yourself.';
+            if ($request->ajax()) {
+                return response()->json(['message' => $msg], 422);
+            }
+            return redirect()->back()->withInput()->with('error', $msg);
+        }
+
         $recipient = User::findOrFail($request->recipient_id);
 
         CoreValuePraise::create([

@@ -38,7 +38,7 @@
                             </div>
 
                             <!-- Right Side: Unified Navigation Segment Control -->
-                            <div class="d-flex align-items-center gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
+                            <div class="d-flex align-items-center flex-wrap gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
                                 <a href="{{ route('admin.corporate-tools.revenue-report', ['date' => $date->copy()->subMonth()->toDateString()]) }}" class="calendar-nav-btn" title="Previous Month">
                                     <i class="fas fa-chevron-left me-1" style="font-size: 10px;"></i> Prev Month
                                 </a>
@@ -60,7 +60,7 @@
                     </div>
                     
                     <!-- DataTables Exports and Actions Row -->
-                    <div class="px-4 mb-2 d-flex align-items-center justify-content-center gap-2">
+                    <div class="px-4 mb-2 d-flex align-items-center justify-content-center flex-wrap gap-2">
                         <a href="#" class="btn btn-sm btn-outline-secondary px-3 py-1 fw-bold" style="border-radius: 4px;">PDF</a>
                         <a href="#" class="btn btn-sm btn-outline-secondary px-3 py-1 fw-bold" style="border-radius: 4px;">CSV</a>
                     </div>

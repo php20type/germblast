@@ -38,7 +38,7 @@
                             </div>
 
                             <!-- Right Side: Unified Navigation Segment Control -->
-                            <div class="d-flex align-items-center gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
+                            <div class="d-flex align-items-center flex-wrap gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
                                 <a href="{{ route('admin.hr.timecards.index', ['date' => $start->copy()->subWeek()->toDateString()]) }}" class="calendar-nav-btn" title="Previous Week">
                                     <i class="fas fa-chevron-left me-1" style="font-size: 10px;"></i> Prev Week
                                 </a>
@@ -68,7 +68,7 @@
                             <div class="section-card">
 
                                 {{-- Header --}}
-                                <div class="section-header d-flex align-items-center gap-3">
+                                <div class="section-header d-flex align-items-center flex-wrap gap-3">
                                     @if ($employee->profile_image)
                                         <img src="{{ asset('storage/' . $employee->profile_image) }}" alt="{{ $employee->name }}" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #e5e7eb;">
                                     @else
@@ -81,7 +81,7 @@
                                         <h3 class="section-title mb-1">{{ $employee->name }}</h3>
                                     </div>
 
-                                    <span class="ms-auto fw-semibold text-secondary d-flex align-items-center gap-2" style="font-size:0.9rem;">
+                                    <span class="ms-auto fw-semibold text-secondary d-flex align-items-center flex-wrap gap-2" style="font-size:0.9rem;">
                                         <span>{{ $employee->timecards->count() }} punch(es)</span>
                                         &bull;
                                         <span class="badge bg-light text-dark border">{{ number_format($employee->week_stats['reg_hours'], 2) }}h Reg</span>
@@ -96,6 +96,7 @@
                                 @if ($employee->timecards->isEmpty())
                                     <div class="text-muted py-4 px-2 text-center" style="font-size: 14px; font-style: italic;">No clock activity this week.</div>
                                 @else
+                                    <div class="table-responsive">
                                     <table class="table table-hover w-100 equipment-report-table">
                                         <thead>
                                             <tr>
@@ -137,6 +138,7 @@
                                             </tr>
                                         </tfoot>
                                     </table>
+                                    </div>
                                 @endif
 
                             </div>

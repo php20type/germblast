@@ -86,6 +86,19 @@ class TimeOffRequestController extends Controller implements HasMiddleware
             'reason'     => 'required|string|max:1000',
         ]);
 
+        $overlap = TimeOffRequest::where('user_id', auth()->id())
+            ->whereIn('status', ['submitted', 'approved'])
+            ->where('start_date', '<=', $request->end_date)
+            ->where('end_date', '>=', $request->start_date)
+            ->exists();
+
+        if ($overlap) {
+            if ($request->ajax()) {
+                return response()->json(['message' => 'You already have a time off request for these dates.'], 422);
+            }
+            return redirect()->back()->with('error', 'You already have a time off request for these dates.');
+        }
+
         try {
             $timeOffRequest = TimeOffRequest::create([
                 'user_id'    => auth()->id(),
@@ -104,9 +117,9 @@ class TimeOffRequestController extends Controller implements HasMiddleware
             return redirect()->back()->with('success', 'Time off request submitted successfully.');
         } catch (\Exception $e) {
             if ($request->ajax()) {
-                return response()->json(['message' => 'Failed to submit request: ' . $e->getMessage()], 500);
+                return response()->json(['message' => 'Failed to submit request. Please try again.'], 500);
             }
-            return redirect()->back()->with('error', 'Failed to submit request: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Failed to submit request. Please try again.');
         }
     }
 
@@ -139,7 +152,7 @@ class TimeOffRequestController extends Controller implements HasMiddleware
             return redirect()->back()->with('success', 'Request approved successfully.');
         } catch (\Exception $e) {
             if ($request->ajax()) {
-                return response()->json(['message' => 'Something went wrong: ' . $e->getMessage()], 500);
+                return response()->json(['message' => 'Something went wrong.'], 500);
             }
             return redirect()->back()->with('error', 'Something went wrong.');
         }
@@ -158,6 +171,14 @@ class TimeOffRequestController extends Controller implements HasMiddleware
 
         try {
             $timeOffRequest = TimeOffRequest::where('id', $id)->where('status', 'submitted')->firstOrFail();
+
+            if ($timeOffRequest->user_id == $user->id) {
+                $msg = 'You cannot action your own time off request.';
+                if ($request->ajax()) {
+                    return response()->json(['message' => $msg], 403);
+                }
+                return redirect()->back()->with('error', $msg);
+            }
             $timeOffRequest->update([
                 'status'      => 'rejected',
                 'actioned_by' => $user->id,
@@ -174,7 +195,7 @@ class TimeOffRequestController extends Controller implements HasMiddleware
             return redirect()->back()->with('success', 'Request rejected successfully.');
         } catch (\Exception $e) {
             if ($request->ajax()) {
-                return response()->json(['message' => 'Something went wrong: ' . $e->getMessage()], 500);
+                return response()->json(['message' => 'Something went wrong.'], 500);
             }
             return redirect()->back()->with('error', 'Something went wrong.');
         }

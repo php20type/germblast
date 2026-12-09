@@ -8,9 +8,18 @@ use App\Models\FacilityRoomType;
 use App\Models\EquipmentType;
 use App\Models\SurveyParameter;
 use Illuminate\Support\Str;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class SurveyConfigurationController extends Controller
+class SurveyConfigurationController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:corporate_tools.view'),
+        ];
+    }
+
     public function index()
     {
         // Master parameters, Facilities and Equipment all come from the database

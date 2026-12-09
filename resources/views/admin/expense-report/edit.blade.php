@@ -345,7 +345,7 @@
                             @can('expense_report.edit')
                             <div class="section-card">
                                 <h5 class="mb-3" style="font-weight: 500;">Admin Actions</h5>
-                                <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex align-items-center flex-wrap gap-3">
 
                                     <form action="{{ route('admin.expense-report.unsubmit', $report->id) }}" method="POST" class="mb-0" id="unsubmit-report-form">
                                         @csrf
@@ -368,7 +368,7 @@
 
                         @if($report->status === 'Filled')
                             <div class="section-card">
-                                <div class="alert alert-success mb-0 d-flex align-items-center gap-3" style="border-radius: 12px;">
+                                <div class="alert alert-success mb-0 d-flex align-items-center flex-wrap gap-3" style="border-radius: 12px;">
                                     <i class="fas fa-check-circle fa-2x"></i>
                                     <div>
                                         <h6 class="mb-1" style="font-weight: 600;">Report Accepted and Filled</h6>

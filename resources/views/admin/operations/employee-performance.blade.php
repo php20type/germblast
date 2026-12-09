@@ -38,7 +38,7 @@
                                     </div>
 
                                     <!-- Right Side: Unified Navigation Segment Control -->
-                                    <div class="d-flex align-items-center gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
+                                    <div class="d-flex align-items-center flex-wrap gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
                                         <a href="{{ request()->url() }}?quarter={{ urlencode($prevQuarter) }}" class="calendar-nav-btn" title="Previous Quarter">
                                             <i class="fas fa-chevron-left me-1" style="font-size: 10px;"></i> Prev Quarter
                                         </a>

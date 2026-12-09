@@ -67,7 +67,7 @@
                                                 </select>
                                             </div>
                                             @if($selectedSchool)
-                                                <div class="col-lg-6 d-flex align-items-center justify-content-lg-end gap-2">
+                                                <div class="col-lg-6 d-flex align-items-center flex-wrap justify-content-lg-end gap-2">
                                                     <span class="badge bg-light text-dark px-3 py-2 border" style="font-size: 14px;">
                                                         Selected District: <strong>{{ $selectedSchool['name'] }}</strong>
                                                     </span>

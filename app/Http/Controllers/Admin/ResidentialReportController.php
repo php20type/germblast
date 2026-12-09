@@ -7,14 +7,23 @@ use Illuminate\Http\Request;
 use App\Models\ServiceOrder;
 use Carbon\Carbon;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class ResidentialReportController extends Controller
+class ResidentialReportController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:corporate_tools.view'),
+        ];
+    }
+
     public function index(Request $request)
     {
         // Parse requested date or default to current date
         $date = $request->input('date') ? Carbon::parse($request->input('date')) : now();
-        
+
         $records = $this->getResidentialData($date);
 
         return view('admin.corporate-tools.residential-report', compact('date', 'records'));
@@ -22,6 +31,8 @@ class ResidentialReportController extends Controller
 
     public function exportPdf(Request $request)
     {
+        $request->validate(['date' => 'nullable|date']);
+
         $date = $request->input('date') ? Carbon::parse($request->input('date')) : now();
         $records = $this->getResidentialData($date);
 
@@ -31,6 +42,8 @@ class ResidentialReportController extends Controller
 
     public function exportCsv(Request $request)
     {
+        $request->validate(['date' => 'nullable|date']);
+
         $date = $request->input('date') ? Carbon::parse($request->input('date')) : now();
         $records = $this->getResidentialData($date);
 
@@ -92,7 +105,7 @@ class ResidentialReportController extends Controller
         foreach ($orders as $order) {
             $company = $order->service->lead->company ?? null;
             $clientName = $company ? $company->name : 'System';
-            
+
             // Get first slot scheduled date or fallback to intended_date
             $firstSlot = $order->orderSlots->first();
             $dateObj = $firstSlot && $firstSlot->scheduled_start_time

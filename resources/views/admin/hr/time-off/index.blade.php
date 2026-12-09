@@ -61,7 +61,7 @@
                                         Year: {{ $selectedYear }}
                                     </h4>
                                 </div>
-                                <div class="d-flex align-items-center gap-1 bg-light p-1 rounded-3 border"
+                                <div class="d-flex align-items-center flex-wrap gap-1 bg-light p-1 rounded-3 border"
                                     style="border-color: #e5e7eb !important;">
                                     @if($selectedYear > 2026)
                                         <a href="{{ route('admin.hr.time-off.index', ['year' => $selectedYear - 1]) }}"

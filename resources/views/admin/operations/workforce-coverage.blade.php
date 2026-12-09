@@ -36,7 +36,7 @@
                             </div>
 
                             <!-- Right Side: Unified Navigation Segment Control -->
-                            <div class="d-flex align-items-center gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
+                            <div class="d-flex align-items-center flex-wrap gap-1 bg-light p-1 rounded-3 border" style="border-color: #e5e7eb !important;">
                                 <a href="{{ route('admin.operations.workforce-coverage', ['date' => $selectedDate->copy()->subMonth()->toDateString()]) }}"
                                     class="calendar-nav-btn" title="Previous Month">
                                     <i class="fas fa-chevron-left me-1" style="font-size: 10px;"></i> Prev Month
@@ -61,6 +61,7 @@
 
                     <!-- Content Body -->
                     <div class="px-4 pb-4">
+                        <div class="table-responsive">
                         <table class="table w-100 equipment-report-table">
                             <thead>
                                 <tr>
@@ -117,6 +118,7 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        </div>
                     </div>
 
                 </div>

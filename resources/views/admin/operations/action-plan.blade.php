@@ -43,7 +43,7 @@
                                     <div class="tab-pane fade show active" id="unresolved" role="tabpanel">
                                         @forelse ($unresolvedActionPlans as $plan)
                                             <div class="section-card">
-                                                <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                                                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 border-bottom pb-3 mb-3">
                                                     <div>
                                                         <h4 class="mb-2" style="font-size: 18px; font-weight: 600; color: #111827;">Concern Area: {{ $plan->concern_area }}</h4>
                                                         <div class="text-muted small">
@@ -79,7 +79,7 @@
                                     <div class="tab-pane fade" id="resolved" role="tabpanel">
                                         @forelse ($resolvedActionPlans as $plan)
                                             <div class="section-card">
-                                                <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                                                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 border-bottom pb-3 mb-3">
                                                     <div>
                                                         <h4 class="mb-2" style="font-size: 18px; font-weight: 600; color: #111827;">Concern Area: {{ $plan->concern_area }}</h4>
                                                         <div class="text-muted small">

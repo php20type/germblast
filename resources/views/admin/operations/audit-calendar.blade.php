@@ -70,12 +70,17 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             var calendarEl = document.getElementById('calendar');
+            var getToolbar = function () {
+                return window.innerWidth < 768
+                    ? { left: 'prev,next', center: 'title', right: 'today' }
+                    : { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,timeGridDay' };
+            };
+
             var calendar = new FullCalendar.Calendar(calendarEl, {
                 initialView: 'dayGridMonth',
-                headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                headerToolbar: getToolbar(),
+                windowResize: function () {
+                    calendar.setOption('headerToolbar', getToolbar());
                 },
                 buttonText: {
                     today: 'today',

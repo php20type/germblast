@@ -44,6 +44,8 @@ use App\Http\Controllers\WarehouseController;
 use App\Http\Controllers\Admin\TrainingCategoryController;
 use App\Http\Controllers\Admin\TrainingTestController;
 use App\Http\Controllers\Admin\TrainingQuestionController;
+use App\Http\Controllers\Admin\HR\NominationController;
+use App\Http\Controllers\Employee\VotingController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -273,9 +275,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('hr/time-off/{id}/reject', [TimeOffRequestController::class, 'reject'])->name('hr.time-off.reject');
 
     // Nominations
-    Route::get('hr/nominations', [\App\Http\Controllers\Admin\HR\NominationController::class, 'index'])->name('hr.nominations.index');
-    Route::post('hr/nominations/cycle/store', [\App\Http\Controllers\Admin\HR\NominationController::class, 'storeCycle'])->name('hr.nominations.cycle.store');
-    Route::post('hr/nominations/cycle/{id}/close', [\App\Http\Controllers\Admin\HR\NominationController::class, 'closeCycle'])->name('hr.nominations.cycle.close');
+    Route::get('hr/nominations', [NominationController::class, 'index'])->name('hr.nominations.index');
+    Route::post('hr/nominations/cycle/store', [NominationController::class, 'storeCycle'])->name('hr.nominations.cycle.store');
+    Route::post('hr/nominations/cycle/{id}/close', [NominationController::class, 'closeCycle'])->name('hr.nominations.cycle.close');
 
     // Core Value Praise
     Route::get('hr/praise', [CoreValuePraiseController::class, 'index'])->name('hr.praise.index');
@@ -283,7 +285,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('hr/praise/store', [CoreValuePraiseController::class, 'store'])->name('hr.praise.store');
     
     // Employee Voting
-    Route::post('employee/voting/submit', [\App\Http\Controllers\Employee\VotingController::class, 'submitVote'])->name('employee.voting.submit');
+    Route::post('employee/voting/submit', [VotingController::class, 'submitVote'])->name('employee.voting.submit');
 
     // GB Rewards
     Route::get('hr/rewards', [EmployeeRewardController::class, 'index'])->name('hr.rewards.index');

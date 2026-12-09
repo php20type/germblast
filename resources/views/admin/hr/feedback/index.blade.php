@@ -37,7 +37,7 @@
                         <div class="px-4 pb-4 text-start">
                             @forelse ($feedbacks as $fb)
                                 <div class="section-card mt-3">
-                                    <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 border-bottom pb-3 mb-3">
                                         <div class="d-flex flex-column align-items-start">
                                             <div class="mb-2">
                                                 <span class="status-pill status-pill-feedback">ANONYMOUS</span>

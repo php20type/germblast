@@ -50,9 +50,9 @@
                                     $statusText = $isCompleted ? 'Completed' : 'Due';
                                 @endphp
                                 <div class="corp-section-card mt-3">
-                                    <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 border-bottom pb-3 mb-3">
                                         <div class="d-flex flex-column align-items-start">
-                                            <div class="d-flex align-items-center gap-2 mb-1">
+                                            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
                                                 <span class="status-pill {{ $statusClass }}">{{ $statusText }}</span>
                                                 <h4 class="mb-0" style="font-size: 18px;">
                                                     {{ $duty->title }}

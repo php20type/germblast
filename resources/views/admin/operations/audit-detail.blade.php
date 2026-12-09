@@ -175,7 +175,7 @@
                                                             <div class="group-header">{{ $section->sort_order }} - {{ $section->name }}</div>
                                                             
                                                             @foreach($section->questions as $question)
-                                                                <div class="question-header d-flex justify-content-between align-items-center">
+                                                                <div class="question-header d-flex justify-content-between align-items-center flex-wrap gap-2">
                                                                     <div>
                                                                         {{ $question->question_number !== 'photo_uploads' ? $question->question_number . ' - ' : '' }}{{ $question->question }}
                                                                     </div>

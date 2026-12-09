@@ -31,7 +31,7 @@
                         @foreach($categories as $catKey => $catTitle)
                         <div class="px-4 pb-2">
                             <div class="section-card">
-                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                     <div>
                                         <div class="section-title">{{ $catTitle }}</div>
                                         <p class="text-muted mb-0" style="font-size: 14px;">Results from Previous Nomination Sessions (last 3)</p>

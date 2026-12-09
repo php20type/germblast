@@ -31,7 +31,7 @@
                                 <div class="mt-3">
                                     @forelse($audits as $audit)
                                         <div class="section-card">
-                                            <div class="d-flex justify-content-between align-items-start">
+                                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
                                                 <div>
                                                     <h4 class="mb-1" style="font-size: 18px; font-weight: 600; color: #111827;">{{ $audit->serviceOrder->service->lead->company->name ?? 'testing' }}</h4>
                                                     <div class="text-muted small mb-3">Score {{ \App\Models\AuditSubmission::getAverageScore($audit->id) }}</div>

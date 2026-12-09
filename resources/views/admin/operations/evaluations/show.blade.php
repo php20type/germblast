@@ -18,7 +18,7 @@
                 <div class="main-content">
                     <div class="sales-dashboard">
                         <!-- Header -->
-                        <div class="heading-area-sec mb-3 d-flex justify-content-between align-items-center">
+                        <div class="heading-area-sec mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                             <div class="left-part-sec">
                                 <h3 class="mb-1 text-uppercase">Scores for {{ $user->name }}</h3>
                                 <p class="text-muted mb-0">Detailed breakdown of evaluation scores.</p>
