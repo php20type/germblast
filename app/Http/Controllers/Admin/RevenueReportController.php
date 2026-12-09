@@ -6,14 +6,23 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\ServiceOrderInvoice;
 use Carbon\Carbon;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 
-class RevenueReportController extends Controller
+class RevenueReportController extends Controller implements HasMiddleware
 {
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:corporate_tools.view'),
+        ];
+    }
+
     public function index(Request $request)
     {
         // Parse requested date or default to current date
         $date = $request->input('date') ? Carbon::parse($request->input('date')) : now();
-        
+
         $data = $this->getRevenueData($date);
         $records = $data['records'];
         $totalRevenue = $data['totalRevenue'];
@@ -42,7 +51,7 @@ class RevenueReportController extends Controller
         foreach ($invoices as $invoice) {
             $company = $invoice->serviceOrder->service->lead->company ?? null;
             $clientName = $company ? $company->name : 'System';
-            
+
             $formattedDate = $invoice->invoice_date ? Carbon::parse($invoice->invoice_date)->format('m/d/y') : '-';
 
             $lineItems = is_array($invoice->line_items) ? $invoice->line_items : json_decode($invoice->line_items, true);
