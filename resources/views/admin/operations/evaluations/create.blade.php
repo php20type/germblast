@@ -171,11 +171,7 @@
             
             let form = $(this);
             if (!form.valid()) {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Validation Error',
-                    text: 'Please answer all questions before submitting.',
-                });
+                toastr.error('Please answer all questions before submitting.');
                 return;
             }
 
@@ -184,26 +180,16 @@
                 type: 'POST',
                 data: form.serialize(),
                 success: function(response) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: response.message || 'Evaluation submitted successfully.',
-                        showConfirmButton: false,
-                        timer: 2000
-                    }).then(() => {
+                    toastr.success(response.message || 'Evaluation submitted successfully.'); setTimeout(() => {
                         window.location.href = "{{ route('admin.operations.evaluations') }}";
-                    });
+                    }, 1000);
                 },
                 error: function(xhr) {
                     let msg = 'An error occurred while submitting the evaluation.';
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         msg = xhr.responseJSON.message;
                     }
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: msg,
-                    });
+                    toastr.error(msg);
                 }
             });
         });

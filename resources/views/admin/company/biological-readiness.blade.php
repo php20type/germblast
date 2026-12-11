@@ -261,16 +261,9 @@ Required biological response supplies and chemical included with each service
                     data: form.serialize(),
 
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message ||
-                                'Biological readiness saved successfully.',
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message || 'Biological readiness saved successfully.'); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
 
                     error: function(xhr) {

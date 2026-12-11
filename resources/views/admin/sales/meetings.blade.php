@@ -936,13 +936,7 @@
                                 ids: ids
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted!',
-                                    text: response.message,
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
+                                toastr.success(response.message);
 
                                 setTimeout(() => location.reload(), 1500);
                             },
@@ -954,12 +948,7 @@
                                     return;
                                 }
 
-                                Swal.fire(
-                                    'Error!',
-                                    xhr.responseJSON?.message ||
-                                    'Failed to delete meeting(s).',
-                                    'error'
-                                );
+                                toastr.error(xhr.responseJSON?.message || 'Failed to delete meeting(s).');
                             }
                         });
                     }
@@ -1196,24 +1185,12 @@
                                 _token: '{{ csrf_token() }}'
                             },
                             success: function(res) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Completed!',
-                                    text: res.message,
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
+                                toastr.success(res.message);
 
                                 setTimeout(() => location.reload(), 1500);
                             },
                             error: function(xhr) {
-                                Swal.fire(
-                                    'Error!',
-                                    xhr.status === 403 ?
-                                    'You are not allowed to complete this meeting.' :
-                                    'Something went wrong.',
-                                    'error'
-                                );
+                                toastr.error(xhr.status === 403 ? 'You are not allowed to complete this meeting.' : 'Something went wrong.');
                             }
                         });
 

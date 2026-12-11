@@ -252,7 +252,7 @@
                                 </div>
                             </div>
                             <div class="right-part-sec">
-                                <div class="d-flex gap-2">
+                                <div class="d-flex flex-wrap gap-2">
                                     <a class="btn btn-outline-dark" href="javascript:history.back()">
                                         <i class="fas fa-arrow-left me-1"></i> Back
                                     </a>
@@ -347,6 +347,7 @@
                                         </div>
 
                                         {{-- Slot Details Table matching confirmations slots display --}}
+                                        <div class="table-responsive">
                                         <table class="table table-hover equipment-report-table mb-3">
                                             <tbody>
                                                 <tr>
@@ -375,6 +376,7 @@
                                                 </tr>
                                             </tbody>
                                         </table>
+                                        </div>
 
                                         <!-- Barcode Assignment Form for this specific slot -->
                                         @if($canEdit)
@@ -525,7 +527,7 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="section-card">
-                                                <div class="d-flex justify-content-between align-items-center">
+                                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                                                     <div>
                                                         <h6 class="mb-0">Plan Review Status:</h6>
                                                     </div>
@@ -598,6 +600,7 @@
                                                 </div>
                                                 <label class="form-label">Assigned Staff Members</label>
                                                 <div class="mb-3">
+                                                    <div class="table-responsive">
                                                     <table class="table table-sm table-hover equipment-report-table">
                                                         <thead>
                                                             <tr>
@@ -631,6 +634,7 @@
                                                             @endif
                                                         </tbody>
                                                     </table>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -971,6 +975,7 @@
                                                             </div>
 
                                                             @if($slot->clocks->count())
+                                                                <div class="table-responsive">
                                                                 <table class="table table-hover equipment-report-table mb-3">
                                                                     <thead>
                                                                         <tr>
@@ -1025,6 +1030,7 @@
                                                                         @endforeach
                                                                     </tbody>
                                                                 </table>
+                                                                </div>
                                                             @else
                                                                 <p class="text-muted mb-3">No clock entries yet.</p>
                                                             @endif
@@ -1034,7 +1040,7 @@
 
                                                             @if($runningClock)
                                                                 <div class="border rounded p-3 bg-light mb-3">
-                                                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                                                         <div>
                                                                             @php $badge = $badgeMap[$runningClock->type] ?? 'bg-secondary'; @endphp
                                                                             <span class="badge {{ $badge }} fs-6 px-3 py-2">{{ ucwords($runningClock->type) }}</span>
@@ -1091,6 +1097,7 @@
                                                                 <h5 class="section-title">Technicians</h5>
                                                             </div>
                                                             @if($slot->staff->count())
+                                                                <div class="table-responsive">
                                                                 <table class="table table-hover equipment-report-table mb-0">
                                                                     <thead>
                                                                         <tr>
@@ -1117,6 +1124,7 @@
                                                                         @endforeach
                                                                     </tbody>
                                                                 </table>
+                                                                </div>
                                                             @else
                                                                 <p class="text-muted mb-0">No technicians assigned.</p>
                                                             @endif
@@ -1612,7 +1620,7 @@
 
                                             @forelse($order->service->outlines as $outline)
                                                 <div class="border-bottom py-3">
-                                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
                                                         <div>
                                                             <p class="mb-1 fw-semibold">{{ ucwords($outline->outline_name) }}</p>
                                                         </div>
@@ -1743,7 +1751,7 @@
                                                     <div class="mb-4">
                                                         @foreach($order->notes as $note)
                                                             <div class="border rounded p-3 mb-2">
-                                                                <div class="d-flex justify-content-between align-items-start mb-1">
+                                                                <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
                                                                     <small class="text-muted">
                                                                         {{ $note->user->name ?? '-' }} &bull; {{ $note->created_at->format('d M Y, h:i A') }}
                                                                     </small>
@@ -1767,6 +1775,7 @@
                                             <form action="{{ route('admin.lead.service.order.notes.add', $order->id) }}" id="service-notes-form"
                                                 method="POST" enctype="multipart/form-data">
                                                 @csrf
+                                                <div class="table-responsive">
                                                 <table class="table table-hover equipment-report-table">
                                                     <tbody>
                                                         <tr>
@@ -1807,6 +1816,7 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                                </div>
                                             </form>
                                             @endif
 
@@ -1899,6 +1909,7 @@
                                                     <h6 class="mb-3">Record New Performance Issue</h6>
                                                     <form id="employeePerformanceForm" class="employee-performance-form">
                                                         @csrf
+                                                        <div class="table-responsive">
                                                         <table class="table table-hover equipment-report-table">
                                                             <tbody>
                                                                 <tr>
@@ -1936,6 +1947,7 @@
                                                                 </tr>
                                                             </tbody>
                                                         </table>
+                                                        </div>
                                                     </form>
                                                 </div>
                                                 @endif
@@ -2016,6 +2028,7 @@
                             <h5>User Monthly Schedule</h5>
                         </div>
                         <div class="modal-body">
+                            <div class="table-responsive">
                             <table class="table table-hover equipment-report-table">
                                 <thead>
                                     <tr>
@@ -2027,6 +2040,7 @@
                                 </thead>
                                 <tbody id="userSlotsBody"></tbody>
                             </table>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -2525,30 +2539,40 @@
             // ==============================
             $(document).on('click', '.btn-delete-hotel', function (e) {
                 e.preventDefault();
-                if (!confirm('Are you sure you want to remove this hotel entry?')) return;
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'Do you really want to remove this hotel entry?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, remove it!'
+                }).then((result) => {
+                    if (!result.isConfirmed) return;
                 
-                const btn = $(this);
-                const hotelEntryId = btn.data('id');
-                const orderId = {{ $order->id }};
+                    const btn = $(this);
+                    const hotelEntryId = btn.data('id');
+                    const orderId = {{ $order->id }};
 
-                $.ajax({
-                    url: "{{ route('admin.lead.service.order.hotel.delete', ['orderId' => ':orderId']) }}".replace(':orderId', orderId),
-                    type: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        hotel_entry_id: hotelEntryId
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            toastr.success('Hotel detail removed successfully!');
-                            location.reload();
-                        } else {
-                            toastr.error(response.message || 'An error occurred');
+                    $.ajax({
+                        url: "{{ route('admin.lead.service.order.hotel.delete', ['orderId' => ':orderId']) }}".replace(':orderId', orderId),
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            hotel_entry_id: hotelEntryId
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                toastr.success('Hotel detail removed successfully!');
+                                location.reload();
+                            } else {
+                                toastr.error(response.message || 'An error occurred');
+                            }
+                        },
+                        error: function (xhr) {
+                            toastr.error('Failed to delete hotel entry');
                         }
-                    },
-                    error: function (xhr) {
-                        toastr.error('Failed to delete hotel entry');
-                    }
+                    });
                 });
             });
 
@@ -2583,30 +2607,40 @@
             // ==============================
             $(document).on('click', '.btn-delete-atp', function (e) {
                 e.preventDefault();
-                if (!confirm('Are you sure you want to remove this ATP entry?')) return;
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'Do you really want to remove this ATP entry?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, remove it!'
+                }).then((result) => {
+                    if (!result.isConfirmed) return;
                 
-                const btn = $(this);
-                const atpEntryId = btn.data('id');
-                const orderId = {{ $order->id }};
+                    const btn = $(this);
+                    const atpEntryId = btn.data('id');
+                    const orderId = {{ $order->id }};
 
-                $.ajax({
-                    url: "{{ route('admin.lead.service.order.atp.delete', ['orderId' => ':orderId']) }}".replace(':orderId', orderId),
-                    type: 'POST',
-                    data: {
-                        _token: '{{ csrf_token() }}',
-                        atp_entry_id: atpEntryId
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            toastr.success('ATP detail removed successfully!');
-                            location.reload();
-                        } else {
-                            toastr.error(response.message || 'An error occurred');
+                    $.ajax({
+                        url: "{{ route('admin.lead.service.order.atp.delete', ['orderId' => ':orderId']) }}".replace(':orderId', orderId),
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            atp_entry_id: atpEntryId
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                toastr.success('ATP detail removed successfully!');
+                                location.reload();
+                            } else {
+                                toastr.error(response.message || 'An error occurred');
+                            }
+                        },
+                        error: function (xhr) {
+                            toastr.error('Failed to delete ATP entry');
                         }
-                    },
-                    error: function (xhr) {
-                        toastr.error('Failed to delete ATP entry');
-                    }
+                    });
                 });
             });
             // ==============================
@@ -2685,34 +2719,44 @@
             // ==============================
             $(document).on('submit', '.room-delete-form', function (e) {
                 e.preventDefault();
-                if (!confirm('Are you sure you want to remove this room record?')) return;
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'Do you really want to remove this room record?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, remove it!'
+                }).then((result) => {
+                    if (!result.isConfirmed) return;
                 
-                const form = $(this);
-                const btn = form.find('button[type="submit"]');
-                const originalHtml = btn.html();
+                    const form = $(this);
+                    const btn = form.find('button[type="submit"]');
+                    const originalHtml = btn.html();
                 
-                $.ajax({
-                    url: form.attr('action'),
-                    type: 'POST',
-                    data: form.serialize(),
-                    beforeSend: function() {
-                        btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
-                    },
-                    success: function (response) {
-                        if (response.success) {
-                            toastr.success('Room record removed successfully!');
-                            setTimeout(() => {
-                                window.location.reload();
-                            }, 1000);
-                        } else {
-                            toastr.error(response.message || 'An error occurred');
+                    $.ajax({
+                        url: form.attr('action'),
+                        type: 'POST',
+                        data: form.serialize(),
+                        beforeSend: function() {
+                            btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>');
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                toastr.success('Room record removed successfully!');
+                                setTimeout(() => {
+                                    window.location.reload();
+                                }, 1000);
+                            } else {
+                                toastr.error(response.message || 'An error occurred');
+                                btn.prop('disabled', false).html(originalHtml);
+                            }
+                        },
+                        error: function (xhr) {
+                            toastr.error('Failed to delete room record');
                             btn.prop('disabled', false).html(originalHtml);
                         }
-                    },
-                    error: function (xhr) {
-                        toastr.error('Failed to delete room record');
-                        btn.prop('disabled', false).html(originalHtml);
-                    }
+                    });
                 });
             });
 
@@ -2763,30 +2807,40 @@
             // Equipment Deletion
             $(document).on('submit', '.equipment-delete-form', function(e) {
                 e.preventDefault();
-                if (!confirm('Are you sure you want to remove this equipment record?')) return;
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'Do you really want to remove this equipment record?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, remove it!'
+                }).then((result) => {
+                    if (!result.isConfirmed) return;
                 
-                const form = $(this);
-                const btn = form.find('button[type="submit"]');
-                const originalHtml = btn.html();
+                    const form = $(this);
+                    const btn = form.find('button[type="submit"]');
+                    const originalHtml = btn.html();
                 
-                $.ajax({
-                    url: form.attr('action'),
-                    type: 'POST',
-                    data: form.serialize(),
-                    beforeSend: function() { btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>'); },
-                    success: function (response) {
-                        if (response.success) {
-                            toastr.success('Equipment deleted!');
-                            setTimeout(() => { window.location.reload(); }, 1000);
-                        } else {
-                            toastr.error(response.message || 'An error occurred');
+                    $.ajax({
+                        url: form.attr('action'),
+                        type: 'POST',
+                        data: form.serialize(),
+                        beforeSend: function() { btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>'); },
+                        success: function (response) {
+                            if (response.success) {
+                                toastr.success('Equipment deleted!');
+                                setTimeout(() => { window.location.reload(); }, 1000);
+                            } else {
+                                toastr.error(response.message || 'An error occurred');
+                                btn.prop('disabled', false).html(originalHtml);
+                            }
+                        },
+                        error: function (xhr) {
+                            toastr.error('Failed to delete equipment.');
                             btn.prop('disabled', false).html(originalHtml);
                         }
-                    },
-                    error: function (xhr) {
-                        toastr.error('Failed to delete equipment.');
-                        btn.prop('disabled', false).html(originalHtml);
-                    }
+                    });
                 });
             });
 
@@ -2835,30 +2889,40 @@
             // Clean Patch Deletion
             $(document).on('submit', '.patch-delete-form', function(e) {
                 e.preventDefault();
-                if (!confirm('Are you sure you want to remove this clean patch?')) return;
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'Do you really want to remove this clean patch?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, remove it!'
+                }).then((result) => {
+                    if (!result.isConfirmed) return;
                 
-                const form = $(this);
-                const btn = form.find('button[type="submit"]');
-                const originalHtml = btn.html();
+                    const form = $(this);
+                    const btn = form.find('button[type="submit"]');
+                    const originalHtml = btn.html();
                 
-                $.ajax({
-                    url: form.attr('action'),
-                    type: 'POST',
-                    data: form.serialize(),
-                    beforeSend: function() { btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>'); },
-                    success: function (response) {
-                        if (response.success) {
-                            toastr.success('Clean patch deleted!');
-                            setTimeout(() => { window.location.reload(); }, 1000);
-                        } else {
-                            toastr.error(response.message || 'An error occurred');
+                    $.ajax({
+                        url: form.attr('action'),
+                        type: 'POST',
+                        data: form.serialize(),
+                        beforeSend: function() { btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>'); },
+                        success: function (response) {
+                            if (response.success) {
+                                toastr.success('Clean patch deleted!');
+                                setTimeout(() => { window.location.reload(); }, 1000);
+                            } else {
+                                toastr.error(response.message || 'An error occurred');
+                                btn.prop('disabled', false).html(originalHtml);
+                            }
+                        },
+                        error: function (xhr) {
+                            toastr.error('Failed to delete clean patch.');
                             btn.prop('disabled', false).html(originalHtml);
                         }
-                    },
-                    error: function (xhr) {
-                        toastr.error('Failed to delete clean patch.');
-                        btn.prop('disabled', false).html(originalHtml);
-                    }
+                    });
                 });
             });
 
@@ -2991,30 +3055,40 @@
 
             $(document).on('submit', '.remove-equipment-form', function(e) {
                 e.preventDefault();
-                if (!confirm('Are you sure you want to remove this equipment?')) return;
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'Do you really want to remove this equipment?',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, remove it!'
+                }).then((result) => {
+                    if (!result.isConfirmed) return;
 
-                const form = $(this);
-                const btn = form.find('button[type="submit"]');
-                const originalText = btn.html();
+                    const form = $(this);
+                    const btn = form.find('button[type="submit"]');
+                    const originalText = btn.html();
                 
-                $.ajax({
-                    url: form.attr('action'),
-                    type: 'POST',
-                    data: form.serialize(),
-                    beforeSend: function() { btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>'); },
-                    success: function (response) {
-                        if (response.success) {
-                            toastr.success('Equipment removed!');
-                            setTimeout(() => { window.location.reload(); }, 1000);
-                        } else {
-                            toastr.error(response.message || 'An error occurred');
+                    $.ajax({
+                        url: form.attr('action'),
+                        type: 'POST',
+                        data: form.serialize(),
+                        beforeSend: function() { btn.prop('disabled', true).html('<i class="fas fa-spinner fa-spin"></i>'); },
+                        success: function (response) {
+                            if (response.success) {
+                                toastr.success('Equipment removed!');
+                                setTimeout(() => { window.location.reload(); }, 1000);
+                            } else {
+                                toastr.error(response.message || 'An error occurred');
+                                btn.prop('disabled', false).html(originalText);
+                            }
+                        },
+                        error: function (xhr) {
+                            toastr.error('Failed to remove equipment.');
                             btn.prop('disabled', false).html(originalText);
                         }
-                    },
-                    error: function (xhr) {
-                        toastr.error('Failed to remove equipment.');
-                        btn.prop('disabled', false).html(originalText);
-                    }
+                    });
                 });
             });
 

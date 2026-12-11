@@ -137,7 +137,7 @@
                                     <!-- Lead Fields -->
                                     <div class="tab-pane fade show active" id="lead-fields" role="tabpanel"
                                         aria-labelledby="all-fields-tab">
-                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                             <h6 class="mb-0 text-uppercase">TAGS ({{ $leadcount }})</h6>
                                             <a href="javascript:void(0);" class="btn btn-export" onclick="addTag(1)">Add Lead Tag</a>
                                         </div>
@@ -180,7 +180,7 @@
                                     <!-- Company Fields -->
                                     <div class="tab-pane fade" id="company-fields" role="tabpanel"
                                         aria-labelledby="archived-fields-tab">
-                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                             <h6 class="mb-0 text-uppercase">TAGS ({{ $companycount }})</h6>
                                             <a href="javascript:void(0);" class="btn btn-export" onclick="addTag(2)">Add Company Tag</a>
                                         </div>
@@ -223,7 +223,7 @@
                                     <!-- Person Fields -->
                                     <div class="tab-pane fade" id="person-fields" role="tabpanel"
                                         aria-labelledby="person-fields-tab">
-                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                             <h6 class="mb-0 text-uppercase">TAGS ({{ $personcount }})</h6>
                                             <a href="javascript:void(0);" class="btn btn-export" onclick="addTag(3)">Add Person Tag</a>
                                         </div>
@@ -407,7 +407,7 @@
                         "ordering": true,
                         "info": true,
                         "searching": true,
-                        "dom": '<"d-flex justify-content-between align-items-center mb-3"l f>r<"table-responsive"t><"d-flex justify-content-between align-items-center mt-3"i p>'
+                        "dom": '<"d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"l f>r<"table-responsive"t><"d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3"i p>'
                     });
                 }
             });

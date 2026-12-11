@@ -26,6 +26,7 @@ use App\Http\Controllers\Admin\InventoryReportController;
 use App\Http\Controllers\Admin\JobProfitabilityController;
 use App\Http\Controllers\Admin\ResidentialReportController;
 use App\Http\Controllers\Admin\ResourceLibraryController;
+use App\Http\Controllers\Admin\FetPerformanceController;
 use App\Http\Controllers\Admin\RevenueReportController;
 use App\Http\Controllers\Admin\SurveyConfigurationController;
 use App\Http\Controllers\Admin\ChangeControlController;
@@ -198,6 +199,7 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('corporate-tools/survey-configuration/facilities', [SurveyConfigurationController::class, 'updateFacilities'])->name('corporate-tools.survey-configuration.updateFacilities');
     Route::post('corporate-tools/survey-configuration/equipment', [SurveyConfigurationController::class, 'updateEquipment'])->name('corporate-tools.survey-configuration.updateEquipment');
     Route::get('corporate-tools/revenue-report', [RevenueReportController::class, 'index'])->name('corporate-tools.revenue-report');
+    Route::get('corporate-tools/fet-performance', [FetPerformanceController::class, 'index'])->name('corporate-tools.fet-performance');
 
     // Consumable Reports
     Route::get('consumable-reports/index', [ConsumableReportController::class, 'index'])->name('consumable-reports.index');

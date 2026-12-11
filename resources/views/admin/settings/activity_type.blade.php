@@ -23,7 +23,7 @@
             <div class="col-md-10 p-0">
                 <div class="main-content">
                     <!-- Header -->
-                    <div class="heading-area-sec mb-3 d-flex justify-content-between align-items-start">
+                    <div class="heading-area-sec mb-3">
                                 <div class="left-part-sec">
                                     <h3 class="mb-1">ACTIVITY TYPES <span style="font-size: 24px;">📌</span></h3>
                                     <p class="text-muted mb-0">Customize the activities that your team uses to communicate with contacts.</p>
@@ -210,7 +210,7 @@
                         "ordering": true,
                         "info": true,
                         "searching": true,
-                        "dom": '<"d-flex justify-content-between align-items-center mb-3"l f>r<"table-responsive"t><"d-flex justify-content-between align-items-center mt-3"i p>'
+                        "dom": '<"d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"l f>r<"table-responsive"t><"d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3"i p>'
                     });
                 }
             });

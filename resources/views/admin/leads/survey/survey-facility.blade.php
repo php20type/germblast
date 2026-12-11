@@ -123,10 +123,10 @@
                                         Add Facility <span style="font-size: 24px;">🏢</span>
                                     </h3>
                                     <p class="text-muted mb-0">
-                                        Record survey results on this page
+                                        Record the details of a facility for this survey
                                     </p>
                                 </div>
-                                <div class="right-part d-flex align-items-center gap-2">
+                                <div class="right-part-sec d-flex align-items-center gap-2">
                                     <a class="btn btn-outline-dark" href="{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}">
                                         <i class="fas fa-arrow-left me-1"></i> Back
                                     </a>
@@ -147,7 +147,8 @@
                                                 </div>
                                             </div>
 
-                                            <table class="equipment-report-table align-middle">
+                                            <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
 
                                                 <tr>
@@ -241,6 +242,7 @@
 
                                             </tbody>
                                         </table>
+</div>
 
 
                                     </div>
@@ -258,7 +260,8 @@
                                             </div>
                                         </div>
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
                                                 <tr>
                                                     <th>Map Name</th>
@@ -278,6 +281,7 @@
                                                 </tr>
                                             </tbody>
                                         </table>
+</div>
 
                                     </div>
                                 </div>
@@ -308,7 +312,8 @@
                                         </div>
 
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
                                                 <tr>
                                                     <th>Location</th>
@@ -335,6 +340,7 @@
                                                 </tr>
                                             </tbody>
                                         </table>
+</div>
 
 
                                     </div>
@@ -365,7 +371,8 @@
                                             </div>
                                         </div>
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
                                                 <tr>
                                                     <th>
@@ -396,11 +403,13 @@
 
                                             </tbody>
                                         </table>
+</div>
                                     </div>
                                 </div>
                             </div>
-                                <div class="row my-4">
+                                <div class="row mt-4">
                                     <div class="col-12 d-flex justify-content-end gap-2">
+                                        <a class="btn btn-outline-dark" href="{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}">Cancel</a>
                                         <button type="submit" class="btn btn-success">
                                             Save Facility
                                         </button>
@@ -538,23 +547,13 @@
                     contentType: false,
 
                     success: function(res) {
-                        Swal.fire({
-                            icon: "success",
-                            title: "Facility Saved!",
-                            text: res.message || "Facility added successfully!",
-                            showConfirmButton: false,
-                            timer: 2000
-                        });
+                        toastr.success(res.message || "Facility added successfully!");
 
                         setTimeout(() => window.location.href = "{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}", 2000);
                     },
 
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: "error",
-                            title: "Error",
-                            text: "Something went wrong while saving the facility.",
-                        });
+                        toastr.error("Something went wrong while saving the facility.");
 
                         console.log(xhr.responseText);
                     }

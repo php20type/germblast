@@ -1006,15 +1006,9 @@
             contentType: false,
 
             success: function (response) {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Updated',
-                    text: response.message || 'Employee updated successfully.',
-                    showConfirmButton: false,
-                    timer: 2000
-                }).then(() => {
+                toastr.success(response.message || 'Employee updated successfully.'); setTimeout(() => {
                     location.reload();
-                });
+                }, 1000);
             },
 
             error: function (xhr) {

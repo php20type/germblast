@@ -25,7 +25,7 @@
         "id": 2,
         "name": "Offices",
         "input_name": "offices",
-        "hours_required": 0.25,
+        "hours_required": 0.2,
         "facility_types": [
             "hospital",
             "clinic",
@@ -147,7 +147,7 @@
         "id": 11,
         "name": "Shoulder Pads",
         "input_name": "shoulder_pads",
-        "hours_required": 0.04,
+        "hours_required": 0.035,
         "facility_types": [
             "high school athletics",
             "middle school athletics"
@@ -157,7 +157,7 @@
         "id": 12,
         "name": "Helmets",
         "input_name": "helmets",
-        "hours_required": 0.05,
+        "hours_required": 0.045,
         "facility_types": [
             "high school athletics",
             "middle school athletics"
@@ -716,6 +716,69 @@
         "facility_types": [
             "office",
             "office building"
+        ]
+    },
+    {
+        "id": 68,
+        "name": "Elementary Classrooms",
+        "input_name": "elementary_classrooms",
+        "hours_required": 0.5,
+        "facility_types": [
+            "elementary school"
+        ]
+    },
+    {
+        "id": 69,
+        "name": "Clinic - Procedure Rooms",
+        "input_name": "clinic_procedure_rooms",
+        "hours_required": 0.25,
+        "facility_types": [
+            "clinic"
+        ]
+    },
+    {
+        "id": 70,
+        "name": "Clinic - Exam Room",
+        "input_name": "clinic_exam_room",
+        "hours_required": 0.25,
+        "facility_types": [
+            "clinic"
+        ]
+    },
+    {
+        "id": 71,
+        "name": "Clinic - Nurses Station",
+        "input_name": "clinic_nurses_station",
+        "hours_required": 0.25,
+        "facility_types": [
+            "clinic"
+        ]
+    },
+    {
+        "id": 72,
+        "name": "Clinic - Office",
+        "input_name": "clinic_office",
+        "hours_required": 0.25,
+        "facility_types": [
+            "clinic"
+        ]
+    },
+    {
+        "id": 73,
+        "name": "Clinic - Break Room",
+        "input_name": "clinic_break_room",
+        "hours_required": 0.25,
+        "facility_types": [
+            "clinic"
+        ]
+    },
+    {
+        "id": 74,
+        "name": "Clinic - Lobby (price based on chair count)",
+        "input_name": "clinic_lobby",
+        "hours_required": 0.05,
+        "facility_types": [
+            "clinic"
         ]
     }
 ]

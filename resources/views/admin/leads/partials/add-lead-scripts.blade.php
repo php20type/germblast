@@ -254,7 +254,7 @@
                     },
 
                     error: function(xhr) {
-                        alert(xhr.responseText);
+                        console.error(xhr.responseText);
                         var message = 'Something went wrong while creating the lead.';
                         if (xhr.status === 422 && xhr.responseJSON && xhr.responseJSON.errors) {
                             message = Object.values(xhr.responseJSON.errors)[0][0];

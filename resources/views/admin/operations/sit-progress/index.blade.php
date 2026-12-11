@@ -324,17 +324,11 @@
                             url: '/admin/operations/sit-progress/' + id + '/drop',
                             method: 'POST',
                             success: function (response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Dropped!',
-                                    text: response.message || 'Program dropped.',
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                });
+                                toastr.success(response.message || 'Program dropped.');
                                 setTimeout(() => location.reload(), 2000);
                             },
                             error: function (xhr) {
-                                Swal.fire('Error', 'Failed to drop program.', 'error');
+                                toastr.error('Failed to drop program.');
                             }
                         });
                     }

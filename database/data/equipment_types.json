@@ -4,7 +4,7 @@
         "name": "Anesthesia Cart",
         "input_name": "anesthesia_cart",
         "type": "cleaning",
-        "hours_required": 0.62
+        "hours_required": 0.12
     },
     {
         "id": 2,
@@ -102,7 +102,7 @@
         "name": "Hospital Bed",
         "input_name": "hospital_bed",
         "type": "cleaning",
-        "hours_required": 0.75
+        "hours_required": 0.25
     },
     {
         "id": 16,
@@ -165,7 +165,7 @@
         "name": "Defibrillator",
         "input_name": "defibrillator",
         "type": "cleaning",
-        "hours_required": 0.62
+        "hours_required": 0.12
     },
     {
         "id": 25,
@@ -207,7 +207,7 @@
         "name": "Ultrasound",
         "input_name": "ultrasound",
         "type": "cleaning",
-        "hours_required": 0.62
+        "hours_required": 0.12
     },
     {
         "id": 31,
@@ -312,7 +312,7 @@
         "name": "Treadmill",
         "input_name": "treadmill",
         "type": "cleaning",
-        "hours_required": 0.58
+        "hours_required": 0.08
     },
     {
         "id": 46,
@@ -326,7 +326,7 @@
         "name": "Misc. Carts/Baskets",
         "input_name": "misc_carts_baskets",
         "type": "cleaning",
-        "hours_required": 0.66
+        "hours_required": 0.16
     },
     {
         "id": 48,

@@ -235,13 +235,7 @@ $(document).ready(function () {
             type: 'POST',
             data: form.serialize(),
             success: res => {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Updated',
-                    text: res.message || 'Biological readiness updated successfully',
-                    timer: 2000,
-                    showConfirmButton: false
-                }).then(() => location.reload());
+                toastr.success(res.message || 'Biological readiness updated successfully'); setTimeout(() => location.reload(), 1000);
             },
             error: xhr => {
                 if (xhr.status === 422 && xhr.responseJSON?.errors) {

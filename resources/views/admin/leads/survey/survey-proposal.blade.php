@@ -197,7 +197,7 @@
                                         Record survey results on this page
                                     </p>
                                 </div>
-                                <div class="right-part d-flex align-items-center gap-2">
+                                <div class="right-part-sec d-flex align-items-center gap-2">
                                     <a class="btn btn-outline-dark" href="{{ route('admin.lead.show', $surveyProposal->lead_id) }}">
                                         <i class="fas fa-arrow-left me-1"></i> Back
                                     </a>
@@ -207,6 +207,25 @@
                             <div class="my-4"></div>
 
                             <div class="dashboard-body px-4 pb-4">
+
+                                @if (!$isEditable)
+                                    <div class="alert alert-warning border-warning d-flex align-items-center mb-3" role="alert">
+                                        <i class="ti ti-alert-triangle fs-4 me-3"></i>
+                                        <div>
+                                            <h5 class="alert-heading mb-1">
+                                                <i class="ti ti-lock me-1"></i> This Survey Proposal is Locked
+                                            </h5>
+                                            <p class="mb-0">
+                                                <strong>Current Status:</strong>
+                                                {{ ucfirst(str_replace('_', ' ', $surveyProposal->status ?? 'Unknown')) }}
+                                                <br>
+                                                <small>Changes are not allowed until the status is changed to "Draft" or
+                                                    "Rejected"
+                                                    by management.</small>
+                                            </p>
+                                        </div>
+                                    </div>
+                                @endif
 
                                 {{-- District Numbers --}}
                                 <div class="row">
@@ -843,25 +862,6 @@
                                     </div>
                                 </div>
 
-                                @if (!$isEditable)
-                                    <div class="alert alert-warning border-warning d-flex align-items-center mb-3" role="alert">
-                                        <i class="ti ti-alert-triangle fs-4 me-3"></i>
-                                        <div>
-                                            <h5 class="alert-heading mb-1">
-                                                <i class="ti ti-lock me-1"></i> This Survey Proposal is Locked
-                                            </h5>
-                                            <p class="mb-0">
-                                                <strong>Current Status:</strong>
-                                                {{ ucfirst(str_replace('_', ' ', $surveyProposal->status ?? 'Unknown')) }}
-                                                <br>
-                                                <small>Changes are not allowed until the status is changed to "Draft" or
-                                                    "Rejected"
-                                                    by management.</small>
-                                            </p>
-                                        </div>
-                                    </div>
-                                @endif
-
                             </div> {{-- dashboard-body closed --}}
                         </div> {{-- main-content closed --}}
                     </form>
@@ -996,11 +996,7 @@
 
                 // Check if proposal is editable
                 @if (!$isEditable)
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Proposal Locked',
-                        text: 'This survey proposal is locked and cannot be edited. Current status: {{ ucfirst(str_replace('_', ' ', $surveyProposal->status ?? 'Unknown')) }}',
-                    });
+                    toastr.error('This survey proposal is locked and cannot be edited. Current status: {{ ucfirst(str_replace('_', ' ', $surveyProposal->status ?? 'Unknown')) }}');
                     return false;
                 @endif
 
@@ -1011,23 +1007,12 @@
                     method: "POST",
                     data: $(this).serialize(),
                     success: function (res) {
-                        Swal.fire({
-                            icon: "success",
-                            title: "Saved!",
-                            text: res.message || "Survey Proposal Saved Successfully!",
-                            timer: 2000,
-                            showConfirmButton: false
-                        });
+                        toastr.success(res.message || "Survey Proposal Saved Successfully!");
                         setTimeout(() => location.reload(), 2000);
                     },
                     error: function (xhr) {
                         if (xhr.status === 403) {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Proposal Locked',
-                                text: xhr.responseJSON?.message ||
-                                    'This proposal is locked and cannot be edited.',
-                            });
+                            toastr.error(xhr.responseJSON?.message || 'This proposal is locked and cannot be edited.');
                         } else {
                             toastr.error("Something went wrong while saving the proposal.");
                         }
@@ -1093,13 +1078,7 @@
                                 _token: "{{ csrf_token() }}"
                             },
                             success: function (res) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Approved!',
-                                    text: res.message,
-                                    timer: 2000,
-                                    showConfirmButton: false
-                                });
+                                toastr.success(res.message);
                                 // setTimeout(() => location.reload(), 2000);
                                 setTimeout(() => {
                                     window.location.href = res.redirect;
@@ -1132,13 +1111,7 @@
                         comment: comment
                     },
                     success: function (res) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Rejected!',
-                            text: res.message,
-                            timer: 2000,
-                            showConfirmButton: false
-                        });
+                        toastr.success(res.message);
                         $('#rejectModal').modal('hide');
                         $('#rejectComment').val('');
                         // setTimeout(() => location.reload(), 2000);

@@ -829,15 +829,9 @@ $(document).ready(function () {
             data: form.serialize(),
 
             success: function (response) {
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Success',
-                    text: response.message || 'IAQ survey saved successfully.',
-                    showConfirmButton: false,
-                    timer: 2000
-                }).then(() => {
+                toastr.success(response.message || 'IAQ survey saved successfully.'); setTimeout(() => {
                     location.reload();
-                });
+                }, 1000);
             },
 
             error: function (xhr) {

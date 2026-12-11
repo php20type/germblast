@@ -1041,22 +1041,12 @@
                     type: form.attr('method'),
                     data: form.serialize(),
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: xhr.responseJSON?.message || 'Something went wrong'
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Something went wrong');
                     }
                 });
             });
@@ -1130,22 +1120,12 @@
                     type: form.attr('method'),
                     data: form.serialize(),
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: xhr.responseJSON?.message || 'Failed to add device'
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Failed to add device');
                     }
                 });
             });
@@ -1213,22 +1193,12 @@
                     type: 'POST',
                     data: form.serialize(),
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: xhr.responseJSON?.message || 'Failed to update zone'
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Failed to update zone');
                     }
                 });
             });
@@ -1302,22 +1272,12 @@
                     type: 'POST',
                     data: form.serialize(),
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: xhr.responseJSON?.message || 'Failed to update device'
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Failed to update device');
                     }
                 });
             });

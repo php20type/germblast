@@ -947,15 +947,9 @@
                     data: form.serialize(),
 
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message || 'IAQ survey updated successfully.',
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message || 'IAQ survey updated successfully.'); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
 
                     error: function(xhr) {

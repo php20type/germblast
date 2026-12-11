@@ -82,6 +82,12 @@
             padding-bottom: 15px !important;
             margin-bottom: 20px !important;
         }
+
+        @media (min-width: 768px) {
+            .schedule-divider {
+                border-right: 1px solid #dee2e6;
+            }
+        }
     </style>
 @endpush
 
@@ -99,7 +105,7 @@
                                     SERVICE DETAILS <span style="font-size: 24px;">📌</span>
                                 </h3>
                                 <p class="text-muted mb-0">
-                                    Congrats! You won a lead! Fill in the service details and schedule configurations below.
+                                    Set up the service and schedule for this lead.
                                 </p>
                             </div>
                             <div class="right-part-sec">
@@ -120,6 +126,7 @@
                                     <form action="{{ route('admin.lead.service.store', $lead->id) }}" method="POST" id="add-service-details-form">
                                         @csrf
 
+                                        <div class="table-responsive">
                                         <table class="table table-bordered align-middle mb-0">
                                             <tbody>
                                                 <tr>
@@ -169,12 +176,13 @@
                                                 <tr>
                                                     <td colspan="2" class="text-end bg-light">
                                                         <button type="submit" class="btn btn-export px-4 py-2">
-                                                            Add Service Outline
+                                                            Create Service
                                                         </button>
                                                     </td>
                                                 </tr>
                                             </tbody>
                                         </table>
+                                        </div>
                                     </form>
                                 </div>
                                 <div class="col-lg-4 mt-3 mt-lg-0">
@@ -240,7 +248,7 @@
                                 <div class="p-4 mb-4 rounded-3 border bg-white" style="border-color: #e5e7eb !important;">
                                     
                                     <!-- Service Summary Header -->
-                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                         <h5 class="fw-bold text-dark mb-0">{{ $service->service_name }}</h5>
                                         <span class="badge bg-light text-dark border px-3 py-1.5 rounded-pill fw-semibold">
                                             {{ $service->number_of_services }} Service(s) @ ${{ number_format($service->price_per_service, 2) }}
@@ -248,6 +256,7 @@
                                     </div>
 
                                     <!-- Service General details -->
+                                    <div class="table-responsive">
                                     <table class="table table-bordered align-middle mb-4">
                                         <tbody>
                                             <tr>
@@ -266,11 +275,12 @@
                                             </tr>
                                         </tbody>
                                     </table>
+                                    </div>
 
                                     <!-- Scheduling Section Split -->
                                     <div class="row g-4 mb-4">
                                         <!-- Single Date Schedule -->
-                                        <div class="col-md-6 border-end">
+                                        <div class="col-md-6 schedule-divider">
                                             <h6 class="fw-bold text-dark mb-3">Add Single Date</h6>
                                             <form action="{{ route('admin.lead.service.add_date') }}" method="POST" class="ajax-add-date-form">
                                                 @csrf
@@ -365,7 +375,7 @@
                                                 </div>
 
                                                 <button type="submit" class="btn btn-primary w-100 py-2">
-                                                    Submit
+                                                    Generate Orders
                                                 </button>
                                             </form>
                                         </div>
@@ -396,19 +406,19 @@
                                                                 {{ \Carbon\Carbon::parse($order->intended_date)->format('M d, Y') }}
                                                             </td>
                                                             <td style="padding: 12px 15px;">
-                                                            @php
-                                                            $displayStatus = $order->status ?? 'pending';
-                                                            if ($order->orderSlots && $order->orderSlots->where('status', 'completed')->count() > 0) {
-                                                                $displayStatus = 'completed';
-                                                            } elseif ($order->orderSlots && $order->orderSlots->where('status', 'confirmed')->count() > 0) {
-                                                                $displayStatus = 'confirmed';
-                                                            } elseif ($order->orderSlots && $order->orderSlots->where('status', 'scheduled')->count() > 0) {
-                                                                $displayStatus = 'scheduled';
-                                                            }
-                                                        @endphp
-                                                        <span class="status-pill status-pill-{{ $displayStatus }}">
-                                                            {{ \App\Helpers\Helper::statusLabel($displayStatus) }}
-                                                        </span>
+                                                                @php
+                                                                    $displayStatus = $order->status ?? 'pending';
+                                                                    if ($order->orderSlots && $order->orderSlots->where('status', 'completed')->count() > 0) {
+                                                                        $displayStatus = 'completed';
+                                                                    } elseif ($order->orderSlots && $order->orderSlots->where('status', 'confirmed')->count() > 0) {
+                                                                        $displayStatus = 'confirmed';
+                                                                    } elseif ($order->orderSlots && $order->orderSlots->where('status', 'scheduled')->count() > 0) {
+                                                                        $displayStatus = 'scheduled';
+                                                                    }
+                                                                @endphp
+                                                                <span class="status-pill status-pill-{{ $displayStatus }}">
+                                                                    {{ \App\Helpers\Helper::statusLabel($displayStatus) }}
+                                                                </span>
                                                             </td>
                                                             <td style="padding: 12px 15px;" class="text-end">
                                                                 <a href="{{ route('admin.lead.service.fulfill_order', $order->id) }}" class="btn btn-export btn-sm py-1 px-3">
@@ -438,7 +448,7 @@
 
                         <!-- Card 3: Profitability Analysis -->
                         <div class="section-card border-0 mx-4" style="background-color: rgba(25, 135, 84, 0.05) !important; border-left: 4px solid #198754 !important;">
-                            <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                                 <div>
                                     <h5 class="fw-bold text-success mb-1 text-uppercase">PROFITABILITY ANALYSIS</h5>
                                     <p class="text-muted mb-0">Calculated summary of won service proposal value</p>

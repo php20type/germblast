@@ -117,7 +117,7 @@
 
                         <div class="main-content">
                             {{-- HEADER --}}
-                            <div class="heading-area-sec mb-3 px-4 pt-4 d-flex justify-content-between align-items-center">
+                            <div class="heading-area-sec mb-3">
                                 <div class="left-part-sec">
                                     <h3 class="mb-1">
                                         Add Pricing Proposal <span style="font-size: 24px;">💰</span>
@@ -126,7 +126,7 @@
                                         Create pricing proposals for the survey
                                     </p>
                                 </div>
-                                <div class="right-part d-flex align-items-center gap-2">
+                                <div class="right-part-sec d-flex align-items-center gap-2">
                                     <a class="btn btn-outline-dark" href="{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}">
                                         <i class="fas fa-arrow-left me-1"></i> Back
                                     </a>
@@ -148,7 +148,8 @@
                                                 <h3 class="section-title">Facilities & Equipment</h3>
                                             </div>
 
-                                            <table class="equipment-report-table align-middle">
+                                            <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
 
                                                 <!-- FACILITIES -->
@@ -185,6 +186,7 @@
 
                                             </tbody>
                                         </table>
+</div>
 
                                     </div>
                                 </div>
@@ -201,7 +203,8 @@
                                             <h3 class="section-title">Cost Breakdown</h3>
                                         </div>
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
 
                                                 <tr>
@@ -296,6 +299,7 @@
 
                                             </tbody>
                                         </table>
+</div>
 
                                     </div>
                                 </div>
@@ -313,7 +317,8 @@
                                             <h3 class="section-title">Proposal Settings</h3>
                                         </div>
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
 
                                                 <tr>
@@ -362,6 +367,7 @@
 
                                             </tbody>
                                         </table>
+</div>
 
                                     </div>
                                 </div>
@@ -379,7 +385,8 @@
                                             <h3 class="section-title">Contract Details</h3>
                                         </div>
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
 
                                                 <tr>
@@ -411,6 +418,7 @@
 
                                             </tbody>
                                         </table>
+</div>
 
                                     </div>
                                 </div>
@@ -419,6 +427,7 @@
 
                                 <div class="row mt-4">
                                     <div class="col-12 d-flex justify-content-end gap-2">
+                                        <a class="btn btn-outline-dark" href="{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}">Cancel</a>
                                         <button type="button" id="savePricingBtn" class="btn btn-success">
                                             Save Pricing Proposal
                                         </button>
@@ -566,13 +575,7 @@
                     data: $(this).serialize(),
 
                     success: function(res) {
-                        Swal.fire({
-                            icon: "success",
-                            title: "Saved!",
-                            text: res.message || "Pricing Proposal Saved Successfully!",
-                            timer: 2000,
-                            showConfirmButton: false
-                        });
+                        toastr.success(res.message || "Pricing Proposal Saved Successfully!");
                         setTimeout(() => window.location.href = "{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}", 2000);
                     },
 

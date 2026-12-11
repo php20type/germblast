@@ -384,7 +384,7 @@
                         success: function(response) {
                             $('table tbody').html(response.table);
                             $('.company-count').text(response.count + ' Lead Found');
-                            $('#total-value span').text('$' + response.total_value);
+                            $('#total-value span').t ext('$' + response.total_value);
                             $('#avg-value span').text('$' + response.avg_value);
                             $('#avg-time-open-value span').text(response.avg_time_open + ' Days');
                             $('#confidence-value span').text(response.avg_confidence + '%');
@@ -434,23 +434,11 @@
                                     ids: selectedLeads
                                 },
                                 success: function(response) {
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: 'Deleted!',
-                                        text: response.message ||
-                                            'Lead deleted successfully.',
-                                        showConfirmButton: false,
-                                        timer: 2000
-                                    });
+                                    toastr.success(response.message || 'Lead deleted successfully.');
                                     setTimeout(() => location.reload(), 2000);
                                 },
                                 error: function(xhr) {
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Error!',
-                                        text: xhr.responseJSON?.message ||
-                                            'Something went wrong while deleting.',
-                                    });
+                                    toastr.error(xhr.responseJSON?.message || 'Something went wrong while deleting.');
                                 }
                             });
                         }

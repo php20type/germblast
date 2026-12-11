@@ -890,16 +890,9 @@
                     data: form.serialize(),
 
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message ||
-                                'Biological response intake saved successfully.',
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message || 'Biological response intake saved successfully.'); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
 
                     error: function(xhr) {

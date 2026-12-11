@@ -327,22 +327,11 @@
                             url: '/admin/operations/sit-modules/' + id,
                             method: 'DELETE',
                             success: function (response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted!',
-                                    text: response.message || 'Module deleted successfully.',
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                });
+                                toastr.success(response.message || 'Module deleted successfully.');
                                 setTimeout(() => location.reload(), 2000);
                             },
                             error: function (xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error!',
-                                    text: 'Failed to delete the module.',
-                                    showConfirmButton: true
-                                });
+                                toastr.error('Failed to delete the module.');
                             }
                         });
                     }

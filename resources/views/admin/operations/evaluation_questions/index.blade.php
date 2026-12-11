@@ -245,18 +245,12 @@
                     type: 'POST',
                     data: form.serialize(),
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message || 'Operation completed successfully.',
-                            showConfirmButton: false,
-                            timer: 1500
-                        }).then(() => {
+                        toastr.success(response.message || 'Operation completed successfully.'); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
                     error: function(xhr) {
-                        Swal.fire('Error', xhr.responseJSON?.message || 'An error occurred.', 'error');
+                        toastr.error(xhr.responseJSON?.message || 'An error occurred.');
                     }
                 });
             });
@@ -282,18 +276,12 @@
                         type: 'POST',
                         data: form.serialize(),
                         success: function(response) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message || 'Question has been deleted.',
-                                showConfirmButton: false,
-                                timer: 1500
-                            }).then(() => {
+                            toastr.success(response.message || 'Question has been deleted.'); setTimeout(() => {
                                 location.reload();
-                            });
+                            }, 1000);
                         },
                         error: function(xhr) {
-                            Swal.fire('Error', 'Failed to delete question.', 'error');
+                            toastr.error('Failed to delete question.');
                         }
                     });
                 }

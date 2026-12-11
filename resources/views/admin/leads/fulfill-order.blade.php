@@ -277,7 +277,7 @@
                                 </div>
                             </div>
                             <div class="right-part-sec">
-                                <div class="d-flex gap-2">
+                                <div class="d-flex flex-wrap gap-2">
                                     <a class="btn btn-outline-dark"
                                         href="javascript:history.back()">
                                         <i class="fas fa-arrow-left me-1"></i> Back
@@ -381,7 +381,7 @@
                                     <div class="col-md-12">
                                         <div class="section-card">
 
-                                            <div class="section-header mb-3 d-flex justify-content-between align-items-center">
+                                            <div class="section-header mb-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
                                                 <h5 class="section-title mb-0">Schedule Service for the Following Time</h5>
                                                 <div>
                                                     @php
@@ -405,6 +405,7 @@
                                                 @csrf
                                                 <input type="hidden" name="service_order_id" value="{{ $order->id }}">
 
+                                                <div class="table-responsive">
                                                 <table class="table table-hover equipment-report-table">
                                                     <tbody>
                                                         <tr>
@@ -465,6 +466,7 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                                </div>
 
                                             </form>
 
@@ -575,6 +577,7 @@
 
                                             <form action="{{ route('admin.lead.service.order.update_intended_data', $order->id) }}" method="POST">
                                                 @csrf
+                                                <div class="table-responsive">
                                                 <table class="table table-hover equipment-report-table">
                                                     <tbody>
                                                         <tr>
@@ -592,6 +595,7 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                                </div>
                                             </form>
                                         </div>
                                     </div>
@@ -608,7 +612,7 @@
                                         <div class="col-md-12">
                                             <div class="section-card">
 
-                                                <div class="section-header d-flex justify-content-between align-items-center mb-3">
+                                                <div class="section-header d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                                                     <div class="d-flex align-items-center gap-2">
                                                         <h5 class="section-title mb-0">Slot #{{ $loop->iteration }}</h5>
                                                         <span id="status-pill-{{ $slot->id }}" class="status-pill status-pill-{{ $slot->status ?? 'scheduled' }}" style="font-size: 11px !important; padding: 4px 10px !important;">
@@ -637,6 +641,7 @@
                                                 </div>
 
                                                 {{-- Slot Details --}}
+                                                <div class="table-responsive">
                                                 <table class="table table-hover equipment-report-table mb-3">
                                                     <tbody>
                                                         <tr>
@@ -676,6 +681,7 @@
                                                         @endif
                                                     </tbody>
                                                 </table>
+                                                </div>
 
 
                                                 
@@ -808,7 +814,7 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <div class="section-card">
-                                            <div class="d-flex justify-content-between align-items-center">
+                                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                                                 <div>
                                                     <h6 class="mb-0">Plan Review Status:</h6>
                                                 </div>
@@ -877,6 +883,7 @@
                                             </div>
                                             <label class="form-label">Certified Details</label>
                                             <div class="mb-3">
+                                                <div class="table-responsive">
                                                 <table class="table table-sm table-hover equipment-report-table">
                                                     <tbody>
                                                         <tr>
@@ -890,6 +897,7 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1022,7 +1030,7 @@
                                                     role="tabpanel">
 
                                                     {{-- Time & Facility Info --}}
-                                                    <div class="border rounded p-3 mb-3 bg-light d-flex justify-content-between align-items-center">
+                                                    <div class="border rounded p-3 mb-3 bg-light d-flex justify-content-between align-items-center flex-wrap gap-2">
                                                         <div>
                                                             <p class="mb-1"><strong>Office:</strong> {{ $slot->office->name ?? 'N/A' }}</p>
                                                             <p class="mb-1"><strong>Schedule:</strong> {{ $slot->scheduled_start_time }} — {{ $slot->scheduled_end_time }}</p>
@@ -1100,7 +1108,7 @@
                                                                         });
 
                                                                     @endphp
-                                                                    <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2 {{ $cardClass }}">
+                                                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 border rounded p-2 mb-2 {{ $cardClass }}">
                                                                         <div>
                                                                             <span class="fw-semibold small">
                                                                                 {{ $tech->name }} | {{ $formattedHours }} |
@@ -1598,7 +1606,7 @@
                                                         $totalCost     = 28.78 * $totalHours;
                                                         $peoplePct     = $invoiceAmount > 0 ? round(($totalCost * 100) / $invoiceAmount) : 0;
                                                     @endphp
-                                                    <div class="mt-3 pt-3 border-top d-flex gap-4">
+                                                    <div class="mt-3 pt-3 border-top d-flex flex-wrap gap-4">
                                                         <small class="text-muted">People Percentage: <strong>{{ $peoplePct }}%</strong></small>
                                                         <small class="text-muted">Invoice: <strong>${{ number_format($invoiceAmount, 2) }}</strong></small>
                                                         <small class="text-muted">Hours: <strong>{{ number_format($totalHours, 2) }}</strong></small>
@@ -1680,7 +1688,7 @@
                                                             <h6 class="fw-bold mb-3">Assigned Vehicles</h6>
 
                                                             @forelse($slot->vehicles as $vehicle)
-                                                                <div class="d-flex justify-content-between align-items-center border rounded p-2 mb-2 bg-success bg-opacity-25">
+                                                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 border rounded p-2 mb-2 bg-success bg-opacity-25">
                                                                     <div>
                                                                         <span class="fw-semibold small">
                                                                             <i class="fas fa-truck me-2"></i>{{ $vehicle->name }}
@@ -1737,7 +1745,7 @@
 
                                             @forelse($order->service->outlines as $outline)
                                                 <div class="border-bottom py-3">
-                                                    <div class="d-flex justify-content-between align-items-start mb-2">
+                                                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
                                                         <div>
                                                             <p class="mb-1 fw-semibold">{{ ucwords($outline->outline_name) }}</p>
                                                         </div>
@@ -1805,6 +1813,7 @@
                                             @if($canEdit)
                                                 <form action="{{ route('admin.lead.service.outline.add', $order->service->id) }}" method="POST" class="ajax-add-department-form">
                                                     @csrf
+                                                    <div class="table-responsive">
                                                     <table class="table table-hover equipment-report-table">
                                                         <tbody>
                                                             <tr>
@@ -1820,6 +1829,7 @@
                                                             </tr>
                                                         </tbody>
                                                     </table>
+                                                    </div>
                                                 </form>
                                             @endif
 
@@ -1842,7 +1852,7 @@
                                                 <div class="mb-4">
                                                     @foreach($order->notes as $note)
                                                         <div class="border rounded p-3 mb-2">
-                                                            <div class="d-flex justify-content-between align-items-start mb-1">
+                                                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-1">
                                                                 <small class="text-muted">
                                                                     {{ $note->user->name ?? '-' }} &bull; {{ $note->created_at->format('d M Y, h:i A') }}
                                                                 </small>
@@ -1866,6 +1876,7 @@
                                             <form action="{{ route('admin.lead.service.order.notes.add', $order->id) }}"
                                                 method="POST" enctype="multipart/form-data" class="ajax-add-note-form">
                                                 @csrf
+                                                <div class="table-responsive">
                                                 <table class="table table-hover equipment-report-table">
                                                     <tbody>
                                                         <tr>
@@ -1906,6 +1917,7 @@
                                                         </tr>
                                                     </tbody>
                                                 </table>
+                                                </div>
                                             </form>
                                         @endif
 
@@ -1989,6 +2001,7 @@
 
                                                 <form action="{{ route('admin.lead.service.order.invoice.generate', $order->id) }}" method="POST" id="generate-invoice-form">
                                                     @csrf
+                                                    <div class="table-responsive">
                                                     <table class="table equipment-report-table">
                                                         <thead>
                                                             <tr>
@@ -2038,10 +2051,12 @@
                                                             </tr>
                                                         </tbody>
                                                     </table>
+                                                    </div>
 
                                                     <div class="mt-4 pt-3">
                                                         <p class="mb-0 text-dark">Pricing for this order is currently set at: ${{ number_format($order->service->price_per_service ?? 0.00, 2) }}</p>
                                                         <p class="mb-3 text-dark">If you bill with inventory charges this is what your line items will bill as:</p>
+                                                        <div class="table-responsive">
                                                         <table class="table equipment-report-table">
                                                             <tbody>
                                                                 <tr>
@@ -2054,10 +2069,11 @@
                                                                 </tr>
                                                             </tbody>
                                                         </table>
+                                                        </div>
                                                     </div>
 
                                                     @if($canEdit)
-                                                        <div class="d-flex gap-3 mt-4 pt-3">
+                                                        <div class="d-flex flex-wrap gap-3 mt-4 pt-3">
                                                             <button type="submit" name="with_inventory" value="1" class="btn btn-success">Invoice With Inventory Billing</button>
                                                             <button type="submit" name="with_inventory" value="0" class="btn btn-primary">Invoice Without Inventory Billing</button>
                                                         </div>
@@ -2216,7 +2232,7 @@
                                                     <textarea name="notes" class="form-control" rows="3">{{ $invoiceNotes }}</textarea>
                                                 </div>
 
-                                                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-3 border-top">
                                                     <div>
                                                         @if($canEdit)
                                                             <button type="submit" class="btn btn-sm btn-primary px-3">
@@ -2340,6 +2356,7 @@
                                                     </div>
 
                                                     @if($slot->clocks->count())
+                                                        <div class="table-responsive">
                                                         <table class="table table-hover equipment-report-table mb-3">
                                                             <thead>
                                                                 <tr>
@@ -2438,7 +2455,7 @@
                                                                                         </div>
                                                                                         <div class="modal-footer d-flex justify-content-between">
                                                                                             @if($canEdit)
-                                                                                                <button type="button" class="btn btn-danger" onclick="event.preventDefault(); if(confirm('Are you sure you want to delete this job clock?')) document.getElementById('delete-clock-{{ $clock->id }}').submit();">Delete</button>
+                                                                                                <button type="button" class="btn btn-danger btn-delete-job-clock" data-form="delete-clock-{{ $clock->id }}">Delete</button>
                                                                                             @else
                                                                                                 <div></div>
                                                                                             @endif
@@ -2461,6 +2478,7 @@
                                                                 @endforeach
                                                             </tbody>
                                                         </table>
+                                                        </div>
                                                     @else
                                                         <p class="text-muted mb-3">No clock entries yet.</p>
                                                     @endif
@@ -2473,6 +2491,7 @@
                                                         <h5 class="section-title">Technicians</h5>
                                                     </div>
                                                     @if($slot->staff->count())
+                                                        <div class="table-responsive">
                                                         <table class="table table-hover equipment-report-table mb-0">
                                                             <thead>
                                                                 <tr>
@@ -2499,6 +2518,7 @@
                                                                 @endforeach
                                                             </tbody>
                                                         </table>
+                                                        </div>
                                                     @else
                                                         <p class="text-muted mb-0">No technicians assigned.</p>
                                                     @endif
@@ -2784,6 +2804,7 @@
                                                 <h6 class="mb-3">Record New Performance Issue</h6>
                                                 <form id="employeePerformanceForm" class="employee-performance-form">
                                                     @csrf
+                                                    <div class="table-responsive">
                                                     <table class="table table-hover equipment-report-table">
                                                         <tbody>
                                                             <tr>
@@ -2821,6 +2842,7 @@
                                                             </tr>
                                                         </tbody>
                                                     </table>
+                                                    </div>
                                                 </form>
                                             </div>
 
@@ -2958,6 +2980,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body">
+                    <div class="table-responsive">
                     <table class="table table-hover equipment-report-table">
                         <thead>
                             <tr>
@@ -2970,6 +2993,7 @@
                         </thead>
                         <tbody id="userSlotsBody"></tbody>
                     </table>
+                    </div>
                 </div>
             </div>
         </div>
@@ -3114,16 +3138,7 @@
         toastr.success("{{ session('success') }}");
     @endif
     @if(session('error'))
-        @if(str_contains(session('error'), 'booked') || str_contains(session('error'), 'conflict') || str_contains(session('error'), 'schedule'))
-            Swal.fire({
-                title: 'Schedule Conflict!',
-                text: "{{ session('error') }}",
-                icon: 'error',
-                confirmButtonColor: '#0d6efd'
-            });
-        @else
-            toastr.error("{{ session('error') }}");
-        @endif
+        toastr.error("{{ session('error') }}");
     @endif
     @if(session('warning'))
         toastr.warning("{{ session('warning') }}");
@@ -3664,13 +3679,9 @@
             allowOutsideClick: () => !Swal.isLoading()
         }).then((result) => {
             if (result.isConfirmed && result.value && result.value.success) {
-                Swal.fire({
-                    title: 'Shared!',
-                    text: 'Invoice email with PDF attachment has been sent to the customer.',
-                    icon: 'success'
-                }).then(() => {
+                toastr.success('Invoice email with PDF attachment has been sent to the customer.'); setTimeout(() => {
                     location.reload();
-                });
+                }, 1000);
             }
         });
     });
@@ -3757,6 +3768,23 @@
         });
     });
 
+    $(document).on('click', '.btn-delete-job-clock', function() {
+        let formId = $(this).data('form');
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "Do you really want to delete this job clock?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#d33',
+            cancelButtonColor: '#3085d6',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                document.getElementById(formId).submit();
+            }
+        });
+    });
+
     $(document).on('submit', '.form-cancel-order', function(e) {
         e.preventDefault();
         let form = this;
@@ -3797,12 +3825,7 @@
         var orderStatus = "{{ strtolower($order->status ?? 'open') }}";
         if (orderStatus === 'cancelled') {
             e.preventDefault();
-            Swal.fire({
-                title: 'Order is Cancelled',
-                text: 'You must reopen the order before submitting an invoice.',
-                icon: 'error',
-                confirmButtonColor: '#3085d6',
-            });
+            toastr.error('You must reopen the order before submitting an invoice.');
             return false;
         }
     });
@@ -4031,21 +4054,11 @@
                         AppLoader.show();
                     },
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Deleted!',
-                            text: response.message || 'Slot deleted successfully.',
-                            showConfirmButton: false,
-                            timer: 2000
-                        });
+                        toastr.success(response.message || 'Slot deleted successfully.');
                         setTimeout(() => location.reload(), 2000);
                     },
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error!',
-                            text: xhr.responseJSON?.message || 'Something went wrong while deleting the slot.',
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Something went wrong while deleting the slot.');
                     },
                     complete: function() {
                         AppLoader.hide();

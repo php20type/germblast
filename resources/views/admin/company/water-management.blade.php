@@ -444,16 +444,9 @@
                     data: form.serialize(),
 
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message ||
-                                'Water management data saved successfully.',
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message || 'Water management data saved successfully.'); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
 
                     error: function(xhr) {

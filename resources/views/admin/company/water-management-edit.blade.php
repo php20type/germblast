@@ -537,16 +537,9 @@
                     data: form.serialize(),
 
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message ||
-                                'Water management data updated successfully.',
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message || 'Water management data updated successfully.'); setTimeout(() => {
                             window.location.reload();
-                        });
+                        }, 1000);
                     },
 
                     error: function(xhr) {

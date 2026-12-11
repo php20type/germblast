@@ -68,6 +68,10 @@
                 Revenue Report
             </a>
 
+            <a class="nav-link {{ request()->routeIs('admin.corporate-tools.fet-performance') ? 'active' : '' }}" href="{{ route('admin.corporate-tools.fet-performance') }}">
+                FET Performance
+            </a>
+
 
             <div id="nothing-found" style="display:none; color: rgba(255,255,255,0.6); padding: 10px 0;">Nothing found.</div>
         </div>

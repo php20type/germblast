@@ -120,13 +120,13 @@
                             <div class="heading-area-sec mb-3">
                                 <div class="left-part-sec">
                                     <h3 class="mb-1">
-                                        Equipment Evaluation <span style="font-size: 24px;">📋</span>
+                                        Add Equipment Evaluation <span style="font-size: 24px;">📋</span>
                                     </h3>
                                     <p class="text-muted mb-0">
-                                        Record survey results on this page
+                                        Record the equipment evaluation for this survey
                                     </p>
                                 </div>
-                                <div class="right-part d-flex align-items-center gap-2">
+                                <div class="right-part-sec d-flex align-items-center gap-2">
                                     <a class="btn btn-outline-dark" href="{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}">
                                         <i class="fas fa-arrow-left me-1"></i> Back
                                     </a>
@@ -145,7 +145,8 @@
                                                 <h3 class="section-title">Create Equipment Evaluation</h3>
                                             </div>
 
-                                            <table class="equipment-report-table align-middle">
+                                            <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
 
                                                 <tr>
@@ -158,6 +159,7 @@
 
                                             </tbody>
                                         </table>
+</div>
 
                                     </div>
 
@@ -182,7 +184,8 @@
                                         </div>
 
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
                                                 <tr>
                                                     <th>Upload Photo</th>
@@ -201,6 +204,7 @@
                                                 </tr>
                                             </tbody>
                                         </table>
+</div>
                                     </div>
                                 </div>
                             </div>
@@ -229,7 +233,8 @@
                                             </div>
                                         </div>
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
 
                                                 <tr>
@@ -260,6 +265,7 @@
 
                                             </tbody>
                                         </table>
+</div>
 
                                     </div>
                                 </div>
@@ -275,7 +281,8 @@
                                             </div>
                                         </div>
 
-                                        <table class="equipment-report-table align-middle">
+                                        <div class="table-responsive">
+<table class="equipment-report-table align-middle">
                                             <tbody>
 
                                                 @foreach ($cleaningTypes as $types)
@@ -299,6 +306,7 @@
 
                                             </tbody>
                                         </table>
+</div>
 
                                     </div>
                                 </div>
@@ -306,6 +314,7 @@
 
                                 <div class="row mt-4">
                                     <div class="col-12 d-flex justify-content-end gap-2">
+                                        <a class="btn btn-outline-dark" href="{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}">Cancel</a>
                                         <button type="submit" class="btn btn-success">
                                             Save Evaluations
                                         </button>
@@ -383,13 +392,7 @@
                     contentType: false,
 
                     success: function(res) {
-                        Swal.fire({
-                            icon: "success",
-                            title: "Equipment Evaluation Saved!",
-                            text: res.message || "Evaluation saved successfully!",
-                            showConfirmButton: false,
-                            timer: 2000
-                        });
+                        toastr.success(res.message || "Evaluation saved successfully!");
                         setTimeout(() => window.location.href = "{{ route('admin.lead.survey.proposal', $surveyProposal->lead_id) }}", 2000);
                     },
 

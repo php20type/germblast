@@ -23,7 +23,7 @@
                             <div class="heading-area-sec mb-3">
                                 <div class="left-part-sec">
                                     <h3 class="mb-1">PRODUCTS <span style="font-size: 24px;">📌</span></h3>
-                                    <p class="text-muted mb-0">Track products sold, with seperate pricing per market.</p>
+                                    <p class="text-muted mb-0">Track products sold, with separate pricing per market.</p>
                                 </div>
                                 <div class="right-part-sec mt-1">
                                     <a href="javascript:void(0);" class="btn btn-export" data-bs-toggle="modal" data-bs-target="#add_product">Add Product</a>
@@ -32,7 +32,7 @@
 
                             <div class="px-4 pb-4">
                                 <div class="mb-5">
-                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                         <h6 class="mb-0 text-uppercase">PRODUCTS ({{ $productCount }})</h6>
                                     </div>
 
@@ -74,7 +74,7 @@
 
                                 <div class="info-section bg-white p-4 rounded-3 border mt-2" style="border-color: #e5e7eb !important;">
                                     <div class="info-cards mb-4">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                             <h6 class="fw-bold mb-0 text-uppercase">Have your product list somewhere else?</h6>
                                             
                                         </div>
@@ -82,7 +82,7 @@
                                     </div>
                                     <hr class="my-4 text-muted opacity-25">
                                     <div class="info-cards mb-4">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                             <h6 class="fw-bold mb-0 text-uppercase">How do I edit product pricing?</h6>
                                             
                                         </div>
@@ -90,7 +90,7 @@
                                     </div>
                                     <hr class="my-4 text-muted opacity-25">
                                     <div class="info-cards mb-0">
-                                        <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                             <h6 class="fw-bold mb-0 text-uppercase">Trigger processes</h6>
                                             
                                         </div>
@@ -263,7 +263,7 @@
                         "ordering": true,
                         "info": true,
                         "searching": true,
-                        "dom": '<"d-flex justify-content-between align-items-center mb-3"l f>r<"table-responsive"t><"d-flex justify-content-between align-items-center mt-3"i p>'
+                        "dom": '<"d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"l f>r<"table-responsive"t><"d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3"i p>'
                     });
                 }
             });

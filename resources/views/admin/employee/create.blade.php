@@ -225,15 +225,9 @@
                 data: form.serialize(),
 
                 success: function(response) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: response.message || 'Employee created successfully.',
-                        showConfirmButton: false,
-                        timer: 2000
-                    }).then(() => {
+                    toastr.success(response.message || 'Employee created successfully.'); setTimeout(() => {
                         window.location.href = "{{ route('admin.employee.index') }}";
-                    });
+                    }, 1000);
                 },
 
                 error: function(xhr) {

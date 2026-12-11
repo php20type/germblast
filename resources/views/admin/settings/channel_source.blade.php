@@ -33,7 +33,7 @@
 
                             <!-- No channel Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <h6 class="mb-0 text-uppercase">No channel ({{ $no_channel_count }}) <span
                                             class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="top"
                                             data-bs-title="Sources in this table have not yet been added to a channel. Click each source to edit."><i
@@ -75,7 +75,7 @@
 
                             <!-- Organic search Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <div>
                                         <h6 class="mb-0 text-uppercase">Organic search ({{ $organic_search_count }})
                                             <span class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="top"
@@ -125,7 +125,7 @@
 
                             <!-- Paid search Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <div>
                                         <h6 class="mb-0 text-uppercase">Paid search ({{ $paid_search_count }}) <span
                                                 class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="top"
@@ -172,7 +172,7 @@
 
                             <!-- Organic social Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <div>
                                         <h6 class="mb-0 text-uppercase">Organic social
                                             ({{ $organic_social_count }}) <span class="info-icon ms-2"
@@ -220,7 +220,7 @@
 
                             <!-- Paid social Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <div>
                                         <h6 class="mb-0 text-uppercase">Paid social ({{ $paid_social_count }})
                                             <span class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="top"
@@ -268,7 +268,7 @@
 
                             <!-- Email Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <div>
                                         <h6 class="mb-0 text-uppercase">Email social ({{ $email_count }})
                                             <span class="info-icon ms-2" data-bs-toggle="tooltip" data-bs-placement="top"
@@ -316,7 +316,7 @@
 
                             <!-- Direct traffic Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <div>
                                         <h6 class="mb-0 text-uppercase">Direct traffic
                                             ({{ $direct_traffic_count }}) <span class="info-icon ms-2"
@@ -365,7 +365,7 @@
 
                             <!-- Referral traffic Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <div>
                                         <h6 class="mb-0 text-uppercase">Referral traffic
                                             ({{ $referral_traffic_count }})<span class="info-icon ms-2"
@@ -414,7 +414,7 @@
 
                             <!-- Traditional Table Start -->
                             <div class="mb-5">
-                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
                                     <div>
                                         <h6 class="mb-0 text-uppercase">Traditional
                                             ({{ $traditional_count }})<span class="info-icon ms-2"
@@ -641,7 +641,7 @@
                         "ordering": true,
                         "info": true,
                         "searching": true,
-                        "dom": '<"d-flex justify-content-between align-items-center mb-3"l f>r<"table-responsive"t><"d-flex justify-content-between align-items-center mt-3"i p>'
+                        "dom": '<"d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3"l f>r<"table-responsive"t><"d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3"i p>'
                     });
                 }
             });

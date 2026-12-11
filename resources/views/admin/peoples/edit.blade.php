@@ -2253,21 +2253,10 @@
                                 value: newValue
                             })
                             .done(response => {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Updated',
-                                    text: response.message,
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                });
+                                toastr.success(response.message);
                             })
                             .fail(xhr => {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong.');
                                 console.error(xhr.responseText);
                             });
                     }
@@ -2308,23 +2297,12 @@
                                 tag_id: tagId
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: "success",
-                                    title: "Added",
-                                    text: response.message,
-                                    timer: 2000,
-                                    showConfirmButton: false
-                                }).then(() => {
+                                toastr.success(response.message); setTimeout(() => {
                                     location.reload();
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: "error",
-                                    title: "Error",
-                                    text: xhr.responseJSON?.message ||
-                                        "Something went wrong."
-                                });
+                                toastr.error(xhr.responseJSON?.message || "Something went wrong.");
                             }
                         });
                     } else {
@@ -2358,24 +2336,13 @@
                                 _token: "{{ csrf_token() }}"
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: "success",
-                                    title: "Removed",
-                                    text: response.message,
-                                    timer: 2000,
-                                    showConfirmButton: false
-                                }).then(() => {
+                                toastr.success(response.message); setTimeout(() => {
                                     location
                                         .reload(); // reload to update tag list
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: "error",
-                                    title: "Error",
-                                    text: xhr.responseJSON?.message ||
-                                        "Something went wrong."
-                                });
+                                toastr.error(xhr.responseJSON?.message || "Something went wrong.");
                                 console.error(xhr.responseText);
                             }
                         });
@@ -2526,23 +2493,12 @@
                                 company_id: companyId
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: "success",
-                                    title: "Added",
-                                    text: response.message,
-                                    timer: 2000,
-                                    showConfirmButton: false
-                                }).then(() => {
+                                toastr.success(response.message); setTimeout(() => {
                                     location.reload();
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: "error",
-                                    title: "Error",
-                                    text: xhr.responseJSON?.message ||
-                                        "Something went wrong."
-                                });
+                                toastr.error(xhr.responseJSON?.message || "Something went wrong.");
                             }
                         });
                     } else {
@@ -2669,22 +2625,12 @@
                     method: method,
                     data: formData,
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message || 'Company created successfully!',
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message || 'Company created successfully!'); setTimeout(() => {
                             location.reload();
-                        });
+                        }, 1000);
                     },
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: xhr.responseJSON?.message || 'Something went wrong.'
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Something went wrong.');
                     }
                 });
             });
@@ -2715,22 +2661,11 @@
                                 company_id: companyId
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Removed',
-                                    text: response.message,
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                });
+                                toastr.success(response.message);
                                 location.reload(); // keep the flow same as others
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong.');
                             }
                         });
                     }
@@ -2767,23 +2702,12 @@
                                 lead_id: leadId
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: "success",
-                                    title: "Added",
-                                    text: response.message,
-                                    timer: 2000,
-                                    showConfirmButton: false
-                                }).then(() => {
+                                toastr.success(response.message); setTimeout(() => {
                                     location.reload();
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: "error",
-                                    title: "Error",
-                                    text: xhr.responseJSON?.message ||
-                                        "Something went wrong."
-                                });
+                                toastr.error(xhr.responseJSON?.message || "Something went wrong.");
                             }
                         });
                     } else {
@@ -2818,21 +2742,11 @@
                                 lead_id: leadId
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Removed',
-                                    text: response.message,
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                });
+                                toastr.success(response.message);
                                 location.reload();
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message || 'Something went wrong.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong.');
                             }
                         });
                     }
@@ -2910,23 +2824,12 @@
                     data: formData,
                     success: function(response) {
                         console.log('Task Added successfully:', response);
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => {
+                        toastr.success(response.message); setTimeout(() => {
                             location.reload(); // reload after popup closes
-                        });
+                        }, 1000);
                     },
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: xhr.responseText ||
-                                'Something went wrong while adding the task.'
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Something went wrong while adding the task.');
                         console.error(xhr.responseText);
                     }
                 });
@@ -2957,24 +2860,13 @@
                                 _token: '{{ csrf_token() }}'
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Completed',
-                                    text: response.message,
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                }).then(function() {
+                                toastr.success(response.message); setTimeout(function() {
                                     location
                                         .reload(); // reload after completion
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong while marking the task completed.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong while marking the task completed.');
                                 console.error(xhr.responseText);
                             }
                         });
@@ -3007,23 +2899,12 @@
                                 _token: '{{ csrf_token() }}'
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Re-open',
-                                    text: response.message,
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                }).then(function() {
+                                toastr.success(response.message); setTimeout(function() {
                                     location.reload(); // refresh task state
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong while reopening this task.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong while reopening this task.');
                                 console.error(xhr.responseText);
                             }
                         });
@@ -3055,24 +2936,12 @@
                                 _token: "{{ csrf_token() }}"
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted!',
-                                    text: response.message ||
-                                        "Task deleted successfully.",
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                }).then(function() {
+                                toastr.success(response.message || "Task deleted successfully."); setTimeout(function() {
                                     location.reload(); // reload after deletion
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong.');
                                 console.error(xhr.responseText);
                             }
                         });
@@ -3186,24 +3055,13 @@
                                 value: value
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: response.message || 'Successfully Updated',
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                }).then(() => {
+                                toastr.success(response.message || 'Successfully Updated'); setTimeout(() => {
                                     location.reload();
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
                                 console.error(xhr.responseText);
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Update failed',
-                                    showConfirmButton: true
-                                });
+                                toastr.error('Update failed');
                             }
                         });
                     }
@@ -3338,13 +3196,7 @@
                         },
                         success: function(res) {
                             console.log(category + ' updated successfully:', res);
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success',
-                                text: res.message,
-                                showConfirmButton: false,
-                                timer: 2000
-                            }).then(() => location.reload());
+                            toastr.success(res.message); setTimeout(() => location.reload(), 1000);
                         },
                         error: function(xhr) {
                             console.error('AJAX Error:', xhr.status, xhr.statusText);
@@ -3616,16 +3468,10 @@
                     method: "POST",
                     data: $.param(formData),
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => location.reload());
+                        toastr.success(response.message); setTimeout(() => location.reload(), 1000);
                     },
                     error: function(xhr) {
-                        alert('Error: ' + xhr.responseText);
+                        console.error(xhr.responseText);
                         toastr.error('Something went wrong while scheduling the activity.');
                     }
                 });
@@ -3756,16 +3602,10 @@
                     method: "POST",
                     data: $.param(formData),
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => location.reload());
+                        toastr.success(response.message); setTimeout(() => location.reload(), 1000);
                     },
                     error: function(xhr) {
-                        alert('Error: ' + xhr.responseText);
+                        console.error(xhr.responseText);
                         toastr.error('Something went wrong while logging an activity.');
                     }
                 });
@@ -3794,25 +3634,13 @@
                                 _token: "{{ csrf_token() }}"
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Activity Logged!',
-                                    text: response.message ||
-                                        'Activity has been marked as logged.',
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                }).then(function() {
+                                toastr.success(response.message || 'Activity has been marked as logged.'); setTimeout(function() {
                                     location
                                         .reload(); // Reload to reflect the updated status
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong while logging the activity.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong while logging the activity.');
                                 console.error(xhr.responseText);
                             }
                         });
@@ -3844,24 +3672,12 @@
                                 _token: "{{ csrf_token() }}"
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted!',
-                                    text: response.message ||
-                                        "Activity deleted successfully.",
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                }).then(function() {
+                                toastr.success(response.message || "Activity deleted successfully."); setTimeout(function() {
                                     location.reload(); // reload after deletion
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong.');
                                 console.error(xhr.responseText);
                             }
                         });
@@ -3903,21 +3719,10 @@
                         comment: commentText
                     },
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => location.reload());
+                        toastr.success(response.message); setTimeout(() => location.reload(), 1000);
                     },
                     error: function(xhr) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: xhr.responseJSON?.message ||
-                                'Something went wrong while adding the comment.'
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Something went wrong while adding the comment.');
                     }
                 });
             });
@@ -3955,24 +3760,13 @@
                                 _token: "{{ csrf_token() }}"
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: "success",
-                                    title: "Removed",
-                                    text: response.message,
-                                    timer: 2000,
-                                    showConfirmButton: false
-                                }).then(() => {
+                                toastr.success(response.message); setTimeout(() => {
                                     location
                                         .reload(); // reload to update comment list
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: "error",
-                                    title: "Error",
-                                    text: xhr.responseJSON?.message ||
-                                        "Something went wrong."
-                                });
+                                toastr.error(xhr.responseJSON?.message || "Something went wrong.");
                                 console.error(xhr.responseText);
                             }
                         });
@@ -4040,13 +3834,7 @@
                     method: "POST",
                     data: $.param(formData),
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message || 'Note added successfully!',
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => location.reload());
+                        toastr.success(response.message || 'Note added successfully!'); setTimeout(() => location.reload(), 1000);
                     },
                     error: function(xhr) {
                         console.error(xhr.responseText);
@@ -4076,24 +3864,12 @@
                                 _token: "{{ csrf_token() }}"
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted!',
-                                    text: response.message ||
-                                        "Note deleted successfully.",
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                }).then(function() {
+                                toastr.success(response.message || "Note deleted successfully."); setTimeout(function() {
                                     location.reload(); // reload after deletion
-                                });
+                                }, 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong.');
                                 console.error(xhr.responseText);
                             }
                         });
@@ -4126,14 +3902,7 @@
                                 ids: [peopleId] // keep it as array for consistency
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted!',
-                                    text: response.message ||
-                                        'People deleted successfully.',
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                });
+                                toastr.success(response.message || 'People deleted successfully.');
                                 setTimeout(() => {
                                     window.location.href =
                                         "{{ route('admin.people.index') }}";
@@ -4141,12 +3910,7 @@
                             },
 
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error!',
-                                    text: xhr.responseJSON?.message ||
-                                        'Something went wrong while deleting.',
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong while deleting.');
                             }
                         });
                     }
@@ -4387,23 +4151,11 @@
                                 file_id: fileId
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: "success",
-                                    title: "Deleted!",
-                                    text: response.message ||
-                                        "File deleted successfully.",
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                });
+                                toastr.success(response.message || "File deleted successfully.");
                                 setTimeout(() => location.reload(), 2000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: "error",
-                                    title: "Error!",
-                                    text: xhr.responseJSON?.message ||
-                                        "Something went wrong while deleting."
-                                });
+                                toastr.error(xhr.responseJSON?.message || "Something went wrong while deleting.");
                             }
                         });
                     }

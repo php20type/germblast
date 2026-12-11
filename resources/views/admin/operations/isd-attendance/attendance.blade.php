@@ -272,21 +272,11 @@
                     $submitBtn.prop('disabled', true).text('Saving...');
                 },
                 success: function(response) {
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'Success',
-                        text: response.message,
-                        showConfirmButton: false,
-                        timer: 2000
-                    }).then(() => location.reload());
+                    toastr.success(response.message); setTimeout(() => location.reload(), 1000);
                 },
                 error: function(xhr) {
                     $submitBtn.prop('disabled', false).text('Save changes');
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: xhr.responseJSON?.message || 'Something went wrong while creating the attendance record.'
-                    });
+                    toastr.error(xhr.responseJSON?.message || 'Something went wrong while creating the attendance record.');
                 }
             });
         });
@@ -320,21 +310,11 @@
                         $submitBtn.prop('disabled', true).text('Saving...');
                     },
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: response.message,
-                            showConfirmButton: false,
-                            timer: 2000
-                        }).then(() => location.reload());
+                        toastr.success(response.message); setTimeout(() => location.reload(), 1000);
                     },
                     error: function(xhr) {
                         $submitBtn.prop('disabled', false).text('Save changes');
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: xhr.responseJSON?.message || 'Something went wrong while updating the attendance record.'
-                        });
+                        toastr.error(xhr.responseJSON?.message || 'Something went wrong while updating the attendance record.');
                     }
                 });
             });
@@ -358,20 +338,10 @@
                             method: 'POST',
                             data: $form.serialize(),
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted',
-                                    text: response.message,
-                                    showConfirmButton: false,
-                                    timer: 2000
-                                }).then(() => location.reload());
+                                toastr.success(response.message); setTimeout(() => location.reload(), 1000);
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON?.message || 'Something went wrong while deleting.'
-                                });
+                                toastr.error(xhr.responseJSON?.message || 'Something went wrong while deleting.');
                             }
                         });
                     }
