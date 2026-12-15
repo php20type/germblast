@@ -14,12 +14,16 @@ use App\Models\Industry;
 use App\Models\Market;
 use App\Models\Product;
 use App\Models\Source;
+use App\Models\SopDocument;
+use App\Models\SopSection;
 use App\Models\Tag;
 use App\Models\Territory;
 use App\Models\TerritoryLocation;
 use App\Models\Vehicle;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 
 use Illuminate\Routing\Controllers\HasMiddleware;
 use Illuminate\Routing\Controllers\Middleware;
@@ -766,5 +770,181 @@ class SettingController extends Controller implements HasMiddleware
         }
 
         return redirect()->back()->with('success', 'Vehicle updated successfully.');
+    }
+
+    public function sop_document()
+    {
+        $sopDocuments = SopDocument::with('section')->orderBy('sort_order')->get();
+        $sections = SopSection::withCount('documents')->orderBy('sort_order')->get();
+        $totalCounts = $sopDocuments->count();
+
+        return view('admin.settings.sop_documents', compact('sopDocuments', 'sections', 'totalCounts'));
+    }
+
+    public function sop_document_store(Request $request)
+    {
+        $validated = $request->validate([
+            'sop_section_id' => 'required|exists:sop_sections,id',
+            'sop_number' => 'nullable|string|max:50',
+            'name' => 'required|string|max:255',
+            'revision' => 'nullable|string|max:50',
+            'revision_date' => 'nullable|string|max:50',
+            'sort_order' => 'nullable|integer|min:0',
+            'file' => 'required|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx|max:20480',
+        ]);
+
+        $validated['file_path'] = $this->uploadSopFile($request->file('file'));
+        $validated['sort_order'] = $validated['sort_order'] ?? ((int) SopDocument::max('sort_order') + 1);
+        unset($validated['file']);
+
+        $sopDocument = SopDocument::create($validated);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Resource document added successfully.',
+                'company' => $sopDocument,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Resource document added successfully.');
+    }
+
+    public function sop_document_update(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'sop_section_id' => 'required|exists:sop_sections,id',
+            'sop_number' => 'nullable|string|max:50',
+            'name' => 'required|string|max:255',
+            'revision' => 'nullable|string|max:50',
+            'revision_date' => 'nullable|string|max:50',
+            'sort_order' => 'nullable|integer|min:0',
+            'file' => 'nullable|file|mimes:pdf,doc,docx,xls,xlsx,ppt,pptx|max:20480',
+        ]);
+
+        $sopDocument = SopDocument::findOrFail($id);
+        $oldFile = $sopDocument->file_path;
+
+        if ($request->hasFile('file')) {
+            $validated['file_path'] = $this->uploadSopFile($request->file('file'));
+        }
+        $validated['sort_order'] = $validated['sort_order'] ?? $sopDocument->sort_order;
+        unset($validated['file']);
+
+        $sopDocument->update($validated);
+
+        if ($request->hasFile('file')) {
+            $this->deleteSopFile($oldFile);
+        }
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Resource document updated successfully.',
+                'company' => $sopDocument,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Resource document updated successfully.');
+    }
+
+    public function sop_document_destroy(Request $request, $id)
+    {
+        $sopDocument = SopDocument::findOrFail($id);
+        $file = $sopDocument->file_path;
+        $sopDocument->delete();
+
+        $this->deleteSopFile($file);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Resource document deleted successfully.',
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Resource document deleted successfully.');
+    }
+
+    public function sop_section_store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255|unique:sop_sections,name',
+            'sort_order' => 'nullable|integer|min:0',
+        ]);
+
+        $sopSection = SopSection::create([
+            'name' => $validated['name'],
+            'sort_order' => $validated['sort_order'] ?? ((int) SopSection::max('sort_order') + 1),
+        ]);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Section added successfully.',
+                'company' => $sopSection,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Section added successfully.');
+    }
+
+    public function sop_section_update(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255|unique:sop_sections,name,' . $id,
+            'sort_order' => 'nullable|integer|min:0',
+        ]);
+
+        $sopSection = SopSection::findOrFail($id);
+        $sopSection->update([
+            'name' => $validated['name'],
+            'sort_order' => $validated['sort_order'] ?? $sopSection->sort_order,
+        ]);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Section updated successfully.',
+                'company' => $sopSection,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Section updated successfully.');
+    }
+
+    public function sop_section_destroy(Request $request, $id)
+    {
+        $sopSection = SopSection::findOrFail($id);
+
+        if ($sopSection->documents()->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'This section has documents. Move or delete them first.',
+            ], 422);
+        }
+
+        $sopSection->delete();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Section deleted successfully.',
+        ]);
+    }
+
+    private function uploadSopFile($file)
+    {
+        $name = time() . '-' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
+        $file->move(public_path('sop-documents'), $name);
+
+        return $name;
+    }
+
+    private function deleteSopFile($fileName)
+    {
+        // Files can be shared by more than one record, so only remove an unused one
+        if ($fileName && !SopDocument::where('file_path', $fileName)->exists()) {
+            File::delete(public_path('sop-documents/' . $fileName));
+        }
     }
 }

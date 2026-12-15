@@ -68,8 +68,11 @@ class FetPerformanceService
         $firstSlot = $slots->first();
         $firstSlotTime = $firstSlot->scheduled_start_time ?? ($order->intended_date ? Carbon::parse($order->intended_date) : now());
 
+        // Invoice amount without the Sales Tax line, as Matrix does
         $price = $order->invoice
-            ? $order->invoice->total_amount
+            ? collect($order->invoice->line_items ?? [])
+                ->where('type', '!=', 'Sales Tax')
+                ->sum(fn ($item) => (float) ($item['total'] ?? 0))
             : ($order->service->price_per_service ?? $order->service->total_price ?? 0);
 
         $budget = ($price / self::PRICE_PER_LABOR_HOUR) * self::BUDGET_LABOR_RATE;

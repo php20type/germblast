@@ -294,6 +294,16 @@
                     </div>
                 </a>
             </li>
+            <li class="{{ request()->routeIs('admin.resource-library.*') ? 'active' : '' }}">
+                <a href="{{ route('admin.resource-library.index') }}">
+                    <div class="icon-round">
+                        <img src={{ asset("img/icons/menu-icon13.svg") }} alt="icon" />
+                    </div>
+                    <div class="nav-text ms-3">
+                        Resource Library
+                    </div>
+                </a>
+            </li>
             
             @if(auth()->user()->isSuperAdmin())
                 <li class="{{ request()->routeIs('admin.roles.permissions') ? 'active' : '' }}">

@@ -26,6 +26,7 @@ use App\Http\Controllers\Admin\InventoryReportController;
 use App\Http\Controllers\Admin\JobProfitabilityController;
 use App\Http\Controllers\Admin\ResidentialReportController;
 use App\Http\Controllers\Admin\ResourceLibraryController;
+use App\Http\Controllers\Admin\SopLibraryController;
 use App\Http\Controllers\Admin\FetPerformanceController;
 use App\Http\Controllers\Admin\RevenueReportController;
 use App\Http\Controllers\Admin\SurveyConfigurationController;
@@ -186,6 +187,9 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
     Route::post('equipment-management/store', [EquipmentManagementController::class, 'store'])->name('equipment-management.store');
     Route::post('equipment-management/update-status/{id}', [EquipmentManagementController::class, 'updateStatus'])->name('equipment-management.update-status');
     Route::get('equipment-management/{id}/history', [EquipmentManagementController::class, 'history'])->name('equipment-management.history');
+
+    // Resource Library (SOPs)
+    Route::get('resource-library', [SopLibraryController::class, 'index'])->name('resource-library.index');
 
     // Corporate Tools - Resource Library
     Route::get('corporate-tools/resource-library', [ResourceLibraryController::class, 'index'])->name('corporate-tools.resource-library');

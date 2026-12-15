@@ -105,6 +105,19 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::post('vehicle', [SettingController::class, 'vehicle_store'])->name('vehicle.store');
         Route::post('vehicle/update/{id}', [SettingController::class, 'vehicle_update'])->name('vehicle.update');
 
+        /*
+        |--------------------------------------------------------------------------
+        | Resource Library (SOP Documents) Routes
+        |--------------------------------------------------------------------------
+        */
+        Route::get('sop_document', [SettingController::class, 'sop_document'])->name('sop_document');
+        Route::post('sop_document', [SettingController::class, 'sop_document_store'])->name('sop_document.store');
+        Route::post('sop_document/update/{id}', [SettingController::class, 'sop_document_update'])->name('sop_document.update');
+        Route::post('sop_document/delete/{id}', [SettingController::class, 'sop_document_destroy'])->name('sop_document.destroy');
+        Route::post('sop_section', [SettingController::class, 'sop_section_store'])->name('sop_section.store');
+        Route::post('sop_section/update/{id}', [SettingController::class, 'sop_section_update'])->name('sop_section.update');
+        Route::post('sop_section/delete/{id}', [SettingController::class, 'sop_section_destroy'])->name('sop_section.destroy');
+
     });
 
 
