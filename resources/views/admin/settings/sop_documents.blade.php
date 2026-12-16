@@ -19,13 +19,13 @@
                     <!-- Main Content -->
                     <div class="col-md-10 p-0">
                         <div class="main-content">
-                            <div class="heading-area-sec mb-3">
+                            <div class="heading-area-sec mb-3 flex-wrap gap-2">
                                 <div class="left-part-sec">
                                     <h3 class="mb-1">Resource Library <span style="font-size: 24px;">📌</span></h3>
                                     <p class="text-muted mb-0">Manage the SOPs and documents shown on the Resource Library page.</p>
                                 </div>
-                                <div class="right-part-sec mt-1">
-                                    <a href="javascript:void(0);" class="btn btn-export me-2" onclick="addSopSection()">Add Section</a>
+                                <div class="right-part-sec mt-1 d-flex flex-wrap gap-2">
+                                    <a href="javascript:void(0);" class="btn btn-export" onclick="addSopSection()">Add Section</a>
                                     <a href="javascript:void(0);" class="btn btn-export" onclick="addSopDocument()">Add Document</a>
                                 </div>
                             </div>
@@ -354,12 +354,20 @@
             ...sopValidation,
             rules: {
                 sop_section_id: { required: true },
-                name: { required: true },
+                sop_number: { maxlength: 50 },
+                name: { required: true, maxlength: 255 },
+                revision: { maxlength: 50 },
+                revision_date: { maxlength: 50 },
+                sort_order: { digits: true },
                 file: { required: true }
             },
             messages: {
                 sop_section_id: { required: "Please select a section." },
-                name: { required: "Please enter the document name." },
+                sop_number: { maxlength: "SOP number must not exceed 50 characters." },
+                name: { required: "Please enter the document name.", maxlength: "Document name must not exceed 255 characters." },
+                revision: { maxlength: "Revision must not exceed 50 characters." },
+                revision_date: { maxlength: "Revision date must not exceed 50 characters." },
+                sort_order: { digits: "Display order must be a whole number." },
                 file: { required: "Please choose a file." }
             }
         });
@@ -368,11 +376,19 @@
             ...sopValidation,
             rules: {
                 sop_section_id: { required: true },
-                name: { required: true }
+                sop_number: { maxlength: 50 },
+                name: { required: true, maxlength: 255 },
+                revision: { maxlength: 50 },
+                revision_date: { maxlength: 50 },
+                sort_order: { digits: true }
             },
             messages: {
                 sop_section_id: { required: "Please select a section." },
-                name: { required: "Please enter the document name." }
+                sop_number: { maxlength: "SOP number must not exceed 50 characters." },
+                name: { required: "Please enter the document name.", maxlength: "Document name must not exceed 255 characters." },
+                revision: { maxlength: "Revision must not exceed 50 characters." },
+                revision_date: { maxlength: "Revision date must not exceed 50 characters." },
+                sort_order: { digits: "Display order must be a whole number." }
             }
         });
 
@@ -514,10 +530,12 @@
         $("#form_Section").validate({
             ...sopValidation,
             rules: {
-                name: { required: true }
+                name: { required: true, maxlength: 255 },
+                sort_order: { digits: true }
             },
             messages: {
-                name: { required: "Please enter the section name." }
+                name: { required: "Please enter the section name.", maxlength: "Section name must not exceed 255 characters." },
+                sort_order: { digits: "Display order must be a whole number." }
             }
         });
 
@@ -548,7 +566,7 @@
                 },
                 error: function(xhr) {
                     btn.prop('disabled', false).text('Save Section');
-                    toastr.error(xhr.responseJSON?.errors?.name?.[0] || xhr.responseJSON?.message || 'Something went wrong while saving the section.');
+                    toastr.error(xhr.responseJSON?.message || 'Something went wrong while saving the section.');
                 }
             });
         });

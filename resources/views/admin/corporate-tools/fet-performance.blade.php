@@ -18,7 +18,7 @@
                 <div class="main-content">
 
                     <!-- Header matching GermBlast standard layout -->
-                    <div class="heading-area-sec mb-3">
+                    <div class="heading-area-sec mb-3 flex-wrap gap-2">
                         <div class="left-part-sec">
                             <h3 class="mb-1">FET Performance</h3>
                             <p class="text-muted mb-0">Profitability - 30 day span &middot; Last Updated: {{ now()->format('m/d/y') }}</p>
@@ -26,7 +26,7 @@
                     </div>
 
                     <!-- 30 day navigation -->
-                    <div class="filter-section py-3 px-4 mx-4 my-3 rounded-3 border bg-white" style="border-color: #e5e7eb !important;">
+                    <div class="filter-section py-3 px-3 px-md-4 mx-2 mx-md-4 my-3 rounded-3 border bg-white" style="border-color: #e5e7eb !important;">
                         <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
                             <div>
                                 <h4 class="mb-0 fw-bold text-dark" style="font-size: 18px;">{{ $start->format('m/d/y') }} - {{ $end->format('m/d/y') }}</h4>
@@ -53,7 +53,7 @@
                                         <span class="fw-semibold">{{ $card['owner'] ?: '-' }}</span>
                                     </div>
                                     <div class="table-responsive">
-                                        <table class="table table-bordered text-center mb-0" style="font-size: 13px;">
+                                        <table class="table table-bordered text-center text-nowrap mb-0" style="font-size: 13px;">
                                             <thead>
                                                 <tr>
                                                     <th>Reg</th>
@@ -93,7 +93,7 @@
                             <span class="badge bg-success fs-6">{{ number_format($summary['ratio'], 2) }}</span>
                         </div>
                         <div class="table-responsive">
-                            <table class="table mb-0">
+                            <table class="table text-nowrap mb-0">
                                 <tbody>
                                     <tr>
                                         <th># Leads Owned</th>
