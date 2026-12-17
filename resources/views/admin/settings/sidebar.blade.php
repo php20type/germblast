@@ -63,6 +63,8 @@
             <a class="nav-link {{ request()->routeIs('admin.settings.market') ? 'active' : '' }}" href="{{ route('admin.settings.market') }}">Markets</a>
             <a class="nav-link {{ request()->routeIs('admin.settings.product') ? 'active' : '' }}" href="{{ route('admin.settings.product') }}">Products</a>
             <a class="nav-link {{ request()->routeIs('admin.settings.sop_document') ? 'active' : '' }}" href="{{ route('admin.settings.sop_document') }}">Resource Library</a>
+            <a class="nav-link {{ request()->routeIs('admin.settings.reference_document') ? 'active' : '' }}" href="{{ route('admin.settings.reference_document') }}">References</a>
+            <a class="nav-link {{ request()->routeIs('admin.settings.sales_video') ? 'active' : '' }}" href="{{ route('admin.settings.sales_video') }}">Sales Videos</a>
             <a class="nav-link {{ request()->routeIs('admin.settings.tag') ? 'active' : '' }}" href="{{ route('admin.settings.tag') }}">Tags</a>
             <a class="nav-link {{ request()->routeIs('admin.settings.territory') ? 'active' : '' }}" href="{{ route('admin.settings.territory') }}">Territories</a>
             <a class="nav-link {{ request()->routeIs('admin.settings.vehicle') ? 'active' : '' }}" href="{{ route('admin.settings.vehicle') }}">Vehicles</a>

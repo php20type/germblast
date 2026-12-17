@@ -14,6 +14,8 @@ use App\Models\Industry;
 use App\Models\Market;
 use App\Models\Product;
 use App\Models\Source;
+use App\Models\ReferenceDocument;
+use App\Models\SalesVideo;
 use App\Models\SopDocument;
 use App\Models\SopSection;
 use App\Models\Tag;
@@ -945,6 +947,223 @@ class SettingController extends Controller implements HasMiddleware
         // Files can be shared by more than one record, so only remove an unused one
         if ($fileName && !SopDocument::where('file_path', $fileName)->exists()) {
             File::delete(public_path('sop-documents/' . $fileName));
+        }
+    }
+
+    public function sales_video()
+    {
+        $salesVideos = SalesVideo::orderBy('sort_order')->get();
+        $totalCounts = $salesVideos->count();
+
+        return view('admin.settings.sales_videos', compact('salesVideos', 'totalCounts'));
+    }
+
+    public function sales_video_store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'type' => 'required|in:video,audio',
+            'video_url' => 'required_if:type,video|nullable|url|max:255',
+            'file' => 'required_if:type,audio|nullable|file|mimes:mp3,mpeg,wav,m4a|max:20480',
+            'sort_order' => 'nullable|integer|min:0',
+        ]);
+
+        $data = [
+            'title' => $validated['title'],
+            'type' => $validated['type'],
+            'video_url' => $validated['type'] == 'video' ? $validated['video_url'] : null,
+            'file_path' => $validated['type'] == 'audio' ? $this->uploadSalesAudio($request->file('file')) : null,
+            'sort_order' => $validated['sort_order'] ?? ((int) SalesVideo::max('sort_order') + 1),
+        ];
+
+        $salesVideo = SalesVideo::create($data);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Sales video added successfully.',
+                'company' => $salesVideo,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Sales video added successfully.');
+    }
+
+    public function sales_video_update(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'type' => 'required|in:video,audio',
+            'video_url' => 'required_if:type,video|nullable|url|max:255',
+            'file' => 'nullable|file|mimes:mp3,mpeg,wav,m4a|max:20480',
+            'sort_order' => 'nullable|integer|min:0',
+        ]);
+
+        $salesVideo = SalesVideo::findOrFail($id);
+        $oldFile = $salesVideo->file_path;
+
+        $data = [
+            'title' => $validated['title'],
+            'type' => $validated['type'],
+            'video_url' => $validated['type'] == 'video' ? $validated['video_url'] : null,
+            'file_path' => $validated['type'] == 'audio' ? $oldFile : null,
+            'sort_order' => $validated['sort_order'] ?? $salesVideo->sort_order,
+        ];
+
+        if ($validated['type'] == 'audio' && $request->hasFile('file')) {
+            $data['file_path'] = $this->uploadSalesAudio($request->file('file'));
+        }
+
+        if ($validated['type'] == 'audio' && !$data['file_path']) {
+            return response()->json([
+                'message' => 'Please upload an audio file.',
+            ], 422);
+        }
+
+        $salesVideo->update($data);
+
+        if ($oldFile && $oldFile != $data['file_path']) {
+            $this->deleteSalesAudio($oldFile);
+        }
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Sales video updated successfully.',
+                'company' => $salesVideo,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Sales video updated successfully.');
+    }
+
+    public function sales_video_destroy(Request $request, $id)
+    {
+        $salesVideo = SalesVideo::findOrFail($id);
+        $file = $salesVideo->file_path;
+        $salesVideo->delete();
+
+        $this->deleteSalesAudio($file);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Sales video deleted successfully.',
+        ]);
+    }
+
+    private function uploadSalesAudio($file)
+    {
+        $name = time() . '-' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
+        $file->move(public_path('sales-audio'), $name);
+
+        return $name;
+    }
+
+    private function deleteSalesAudio($fileName)
+    {
+        // Files can be shared by more than one record, so only remove an unused one
+        if ($fileName && !SalesVideo::where('file_path', $fileName)->exists()) {
+            File::delete(public_path('sales-audio/' . $fileName));
+        }
+    }
+
+    public function reference_document()
+    {
+        $referenceDocuments = ReferenceDocument::orderBy('sort_order')->get();
+        $totalCounts = $referenceDocuments->count();
+
+        return view('admin.settings.reference_documents', compact('referenceDocuments', 'totalCounts'));
+    }
+
+    public function reference_document_store(Request $request)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'sort_order' => 'nullable|integer|min:0',
+            'file' => 'required|file|mimes:pdf,doc,docx|max:20480',
+        ]);
+
+        $referenceDocument = ReferenceDocument::create([
+            'title' => $validated['title'],
+            'file_path' => $this->uploadReferenceFile($request->file('file')),
+            'sort_order' => $validated['sort_order'] ?? ((int) ReferenceDocument::max('sort_order') + 1),
+        ]);
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Reference added successfully.',
+                'company' => $referenceDocument,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Reference added successfully.');
+    }
+
+    public function reference_document_update(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'title' => 'required|string|max:255',
+            'sort_order' => 'nullable|integer|min:0',
+            'file' => 'nullable|file|mimes:pdf,doc,docx|max:20480',
+        ]);
+
+        $referenceDocument = ReferenceDocument::findOrFail($id);
+        $oldFile = $referenceDocument->file_path;
+
+        $data = [
+            'title' => $validated['title'],
+            'sort_order' => $validated['sort_order'] ?? $referenceDocument->sort_order,
+        ];
+
+        if ($request->hasFile('file')) {
+            $data['file_path'] = $this->uploadReferenceFile($request->file('file'));
+        }
+
+        $referenceDocument->update($data);
+
+        if ($request->hasFile('file')) {
+            $this->deleteReferenceFile($oldFile);
+        }
+
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Reference updated successfully.',
+                'company' => $referenceDocument,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Reference updated successfully.');
+    }
+
+    public function reference_document_destroy(Request $request, $id)
+    {
+        $referenceDocument = ReferenceDocument::findOrFail($id);
+        $file = $referenceDocument->file_path;
+        $referenceDocument->delete();
+
+        $this->deleteReferenceFile($file);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Reference deleted successfully.',
+        ]);
+    }
+
+    private function uploadReferenceFile($file)
+    {
+        $name = time() . '-' . Str::slug(pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME)) . '.' . $file->getClientOriginalExtension();
+        $file->move(public_path('reference-documents'), $name);
+
+        return $name;
+    }
+
+    private function deleteReferenceFile($fileName)
+    {
+        // Files can be shared by more than one record, so only remove an unused one
+        if ($fileName && !ReferenceDocument::where('file_path', $fileName)->exists()) {
+            File::delete(public_path('reference-documents/' . $fileName));
         }
     }
 }

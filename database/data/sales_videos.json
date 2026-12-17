@@ -1,0 +1,74 @@
+[
+    {
+        "id": 1,
+        "title": "Mike's Partnership Video",
+        "type": "video",
+        "video_url": "https://player.vimeo.com/video/499242891",
+        "file_path": null,
+        "sort_order": 1
+    },
+    {
+        "id": 2,
+        "title": "Residential Site Survey Process Video",
+        "type": "video",
+        "video_url": "https://player.vimeo.com/video/444589998",
+        "file_path": null,
+        "sort_order": 2
+    },
+    {
+        "id": 3,
+        "title": "Zoom Training",
+        "type": "video",
+        "video_url": "https://player.vimeo.com/video/511413036",
+        "file_path": null,
+        "sort_order": 3
+    },
+    {
+        "id": 4,
+        "title": "Docusign Training",
+        "type": "video",
+        "video_url": "https://player.vimeo.com/video/516275687",
+        "file_path": null,
+        "sort_order": 4
+    },
+    {
+        "id": 5,
+        "title": "Rodney's VLOG #1: The GermBlast Difference",
+        "type": "video",
+        "video_url": "https://www.youtube.com/embed/npz3j8b2xAg",
+        "file_path": null,
+        "sort_order": 5
+    },
+    {
+        "id": 6,
+        "title": "Rodney's VLOG #2: Distinctions between GermBlast and \"Competitors\"",
+        "type": "video",
+        "video_url": "https://www.youtube.com/embed/AFsKkZP0Vt4",
+        "file_path": null,
+        "sort_order": 6
+    },
+    {
+        "id": 7,
+        "title": "Get With the Program - March 26, 2018",
+        "type": "audio",
+        "video_url": null,
+        "file_path": "gwtp.mp3",
+        "sort_order": 7
+    },
+    {
+        "id": 8,
+        "title": "Coronavirus",
+        "type": "audio",
+        "video_url": null,
+        "file_path": "covid19.mp3",
+        "sort_order": 8
+    },
+    {
+        "id": 9,
+        "title": "Indoor Air Quality Primer",
+        "type": "video",
+        "video_url": "https://www.youtube.com/embed/y_hcDVYZilM",
+        "file_path": null,
+        "sort_order": 9
+    }
+]

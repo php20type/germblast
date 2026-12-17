@@ -118,6 +118,26 @@ Route::prefix('admin')->name('admin.')->middleware('auth')->group(function () {
         Route::post('sop_section/update/{id}', [SettingController::class, 'sop_section_update'])->name('sop_section.update');
         Route::post('sop_section/delete/{id}', [SettingController::class, 'sop_section_destroy'])->name('sop_section.destroy');
 
+        /*
+        |--------------------------------------------------------------------------
+        | Sales Video Routes
+        |--------------------------------------------------------------------------
+        */
+        Route::get('sales_video', [SettingController::class, 'sales_video'])->name('sales_video');
+        Route::post('sales_video', [SettingController::class, 'sales_video_store'])->name('sales_video.store');
+        Route::post('sales_video/update/{id}', [SettingController::class, 'sales_video_update'])->name('sales_video.update');
+        Route::post('sales_video/delete/{id}', [SettingController::class, 'sales_video_destroy'])->name('sales_video.destroy');
+
+        /*
+        |--------------------------------------------------------------------------
+        | Reference Document Routes
+        |--------------------------------------------------------------------------
+        */
+        Route::get('reference_document', [SettingController::class, 'reference_document'])->name('reference_document');
+        Route::post('reference_document', [SettingController::class, 'reference_document_store'])->name('reference_document.store');
+        Route::post('reference_document/update/{id}', [SettingController::class, 'reference_document_update'])->name('reference_document.update');
+        Route::post('reference_document/delete/{id}', [SettingController::class, 'reference_document_destroy'])->name('reference_document.destroy');
+
     });
 
 

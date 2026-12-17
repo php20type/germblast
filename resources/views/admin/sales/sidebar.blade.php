@@ -38,6 +38,14 @@
                 Purchasing Information
             </a>
 
+            <a class="nav-link {{ request()->routeIs('admin.sales.videos') ? 'active' : '' }}" href="{{ route('admin.sales.videos') }}">
+                Sales Videos
+            </a>
+
+            <a class="nav-link {{ request()->routeIs('admin.sales.references') ? 'active' : '' }}" href="{{ route('admin.sales.references') }}">
+                References
+            </a>
+
             <div id="nothing-found" style="display:none; color: rgba(255,255,255,0.6); padding: 10px 0;">Nothing found.</div>
         </div>
     </div>

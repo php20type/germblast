@@ -11,6 +11,8 @@ use App\Models\Meeting;
 use App\Models\People;
 use App\Services\NotificationService;
 use App\Models\User;
+use App\Models\ReferenceDocument;
+use App\Models\SalesVideo;
 use App\Models\Service;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -722,5 +724,19 @@ class SaleController extends Controller implements HasMiddleware
     public function purchasingInformation()
     {
         return view('admin.sales.purchasing-information');
+    }
+
+    public function salesVideos()
+    {
+        $videos = SalesVideo::orderBy('sort_order')->get();
+
+        return view('admin.sales.videos', compact('videos'));
+    }
+
+    public function references()
+    {
+        $references = ReferenceDocument::orderBy('sort_order')->get();
+
+        return view('admin.sales.references', compact('references'));
     }
 }

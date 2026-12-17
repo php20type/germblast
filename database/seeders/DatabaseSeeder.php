@@ -39,6 +39,8 @@ class DatabaseSeeder extends Seeder
         $this->call(VehicleSeeder::class);
         $this->call(SopSectionSeeder::class);
         $this->call(SopDocumentSeeder::class);
+        $this->call(SalesVideoSeeder::class);
+        $this->call(ReferenceDocumentSeeder::class);
         $this->call(MaskTypeSeeder::class);
         $this->call(DriverLogItemSeeder::class);
         $this->call(DisciplinaryIssueSeeder::class);
